@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KU ECE Question Bank — Khulna University</title>
+  <meta name="description"
+    content="Official question bank for the Department of Electronics and Communication Engineering, Khulna University. Browse, filter, and download past exam papers by subject, session, and exam type." />
+  <meta name="keywords"
+    content="KU ECE, Khulna University, ECE question bank, past papers, electronics, communication engineering" />
+  <meta property="og:title" content="KU ECE Question Bank" />
+  <meta property="og:description" content="Browse and download ECE exam papers from Khulna University." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <!-- MathJax for equation rendering -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async id="MathJax-script"></script>
+
+
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    .card-footer {
+      flex-wrap: nowrap;
+      gap: 6px;
+    }
+
+    @media (max-width: 500px) {
+      .card-footer {
+        flex-wrap: wrap;
+      }
+    }
+
+    /* Animated circuit SVG nodes */
+    @keyframes node-blink {
+
+      0%,
+      100% {
+        opacity: 0.2;
+      }
+
+      50% {
+        opacity: 0.6;
+      }
+    }
+
+    .circuit-dot {
+      animation: node-blink 3s ease-in-out infinite;
+    }
+
+    .circuit-dot:nth-child(2n) {
+      animation-delay: -1.5s;
+    }
+
+    .circuit-dot:nth-child(3n) {
+      animation-delay: -0.8s;
+    }
+
+    /* Gradient text for hero */
+    .gradient-text {
+      background: linear-gradient(135deg, #f0f4ff 0%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Indigo strip above filter */
+    .indigo-strip {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #4f46e5, #6366f1, transparent);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- ═══════════════════════════════════════════════
+       SITE HEADER
+  ═══════════════════════════════════════════════ -->
+    <header class="site-header" role="banner">
+
+      <!-- Animated background -->
+      <div class="header-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <!-- Circuit SVG pattern -->
+        <svg class="circuit-svg" viewBox="0 0 1400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="rgba(99,102,241,0.5)" stroke-width="1" fill="none">
+            <path d="M0 60 H200 V120 H400 V60 H700 V140 H900 V60 H1100 V100 H1400" />
+            <path d="M0 140 H150 V80 H350 V160 H600 V80 H800 V160 H1050 V80 H1400" />
+            <path d="M100 0 V60 M300 120 V200 M500 60 V0 M700 140 V200 M900 60 V0 M1100 100 V0 M1300 60 V200" />
+          </g>
+          <g fill="rgba(99,102,241,0.7)">
+            <circle class="circuit-dot" cx="200" cy="60" r="4" />
+            <circle class="circuit-dot" cx="400" cy="60" r="4" />
+            <circle class="circuit-dot" cx="700" cy="60" r="3" />
+            <circle class="circuit-dot" cx="900" cy="60" r="4" />
+            <circle class="circuit-dot" cx="1100" cy="100" r="3" />
+            <circle class="circuit-dot" cx="150" cy="80" r="3" />
+            <circle class="circuit-dot" cx="350" cy="80" r="4" />
+            <circle class="circuit-dot" cx="600" cy="80" r="3" />
+            <circle class="circuit-dot" cx="800" cy="160" r="3" />
+          </g>
+          <g fill="rgba(59,130,246,0.3)">
+            <circle class="circuit-dot" cx="100" cy="60" r="3" />
+            <circle class="circuit-dot" cx="500" cy="60" r="3" />
+            <circle class="circuit-dot" cx="700" cy="140" r="3" />
+            <circle class="circuit-dot" cx="1100" cy="80" r="3" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Header main content -->
+      <div class="header-content">
+        <!-- Brand -->
+        <div class="header-brand">
+
+          <div>
+            <h1 class="site-title gradient-text">ECE Question Bank</h1>
+            <div class="site-subtitle">Electronics &amp; Communication Engineering, Khulna University</div>
+          </div>
+        </div>
+
+        <!-- Nav buttons -->
+        <nav class="header-nav" aria-label="Site navigation">
+          <!-- Login (shown when logged out) -->
+          <button class="btn btn-secondary btn-sm" id="navLoginBtn" aria-label="Admin login">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+              <polyline points="10 17 15 12 10 7" />
+              <line x1="15" y1="12" x2="3" y2="12" />
+            </svg>
+            Admin Login
+          </button>
+          <!-- Upload (shown when logged in) -->
+          <button class="btn btn-primary btn-sm" id="navUploadBtn" style="display:none;" aria-label="Upload question">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            Upload Paper
+          </button>
+          <!-- Logout (shown when logged in) -->
+          <button class="btn btn-ghost btn-sm" id="navLogoutBtn" style="display:none;" aria-label="Logout">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            Logout
+          </button>
+        </nav>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="header-stats" role="region" aria-label="Question bank statistics">
+        <div class="stat-item">
+          <div class="stat-value" id="statTotalPapers">0</div>
+          <div class="stat-label">Papers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="statTotalSubjects">0</div>
+          <div class="stat-label">Subjects</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="statTotalSessions">0</div>
+          <div class="stat-label">Sessions</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="statTotalQs">0</div>
+          <div class="stat-label">Questions</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Accent strip -->
+    <div class="indigo-strip" aria-hidden="true"></div>
+
+    <!-- ═══════════════════════════════════════════════
+       STICKY FILTER BAR
+  ═══════════════════════════════════════════════ -->
+    <div class="filter-bar" role="search" aria-label="Filter question papers">
+      <div class="filter-inner">
+
+        <!-- Row 1: Search + dropdowns -->
+        <div class="filter-row">
+          <!-- Search -->
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="search" id="searchInput" class="search-input"
+              placeholder="Search by course code or course title (e.g. ECE-2205 or Digital Electronics)"
+              autocomplete="off" aria-label="Search question papers" />
+          </div>
+
+          <!-- Subject filter -->
+          <select id="subjectFilter" class="filter-select" aria-label="Filter by subject">
+            <option value="">All Subjects</option>
+          </select>
+
+          <!-- Session filter -->
+          <select id="sessionFilter" class="filter-select" aria-label="Filter by session">
+            <option value="">All Sessions</option>
+          </select>
+
+          <!-- Clear button -->
+          <button class="btn-clear" id="clearFiltersBtn" aria-label="Clear all filters">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+            Clear
+          </button>
+        </div>
+
+        <!-- Row 2: Exam type chips + results count -->
+        <div class="filter-meta">
+          <!-- Exam type chips: Term and CT only -->
+          <div class="type-chips" role="group" aria-label="Filter by exam type">
+            <button class="type-chip ripple" data-type="Term" id="chipTerm" aria-pressed="false">
+              <span class="type-chip-dot"></span> Term
+            </button>
+            <button class="type-chip ripple" data-type="CT" id="chipCT" aria-pressed="false">
+              <span class="type-chip-dot" style="background:var(--amber-400);"></span> Class Test (CT)
+            </button>
+          </div>
+
+          <!-- Results count -->
+          <div class="results-count" id="resultsCount" aria-live="polite">
+            Showing all <strong>0</strong> papers
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+       MAIN CONTENT — Papers Grid
+  ═══════════════════════════════════════════════ -->
+    <main class="main-content" id="mainContent">
+      <div class="papers-grid" id="papersGrid" aria-label="Question papers">
+        <!-- Skeleton loaders (shown before data loads) -->
+        <div class="skeleton-card skeleton" aria-hidden="true"></div>
+        <div class="skeleton-card skeleton" aria-hidden="true"></div>
+        <div class="skeleton-card skeleton" aria-hidden="true"></div>
+        <div class="skeleton-card skeleton" aria-hidden="true"></div>
+      </div>
+    </main>
+
+    <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════ -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-brand">
+
+          <div>
+            <div class="footer-org">Khulna University</div>
+            <div class="footer-dept">Department of Electronics &amp; Communication Engineering</div>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="https://ku.ac.bd" target="_blank" rel="noopener noreferrer" class="footer-link">University
+            Website</a>
+          <a href="login.html" class="footer-link">Admin Portal</a>
+        </nav>
+        <div class="footer-copy">
+          &copy; Made with ❤️ by Asif Chowdhury . KU ECE
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- .app -->
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer" aria-live="assertive" aria-atomic="false"></div>
+
+  <!-- Scripts -->
+  <!-- Firebase module (must be type=module) -->
+  <script type="module" src="js/firebase.js"></script>
+  <!-- App scripts (deferred until Firebase is ready) -->
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+
+</body>
+
+</html>
