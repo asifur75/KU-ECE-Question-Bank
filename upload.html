@@ -16,7 +16,7 @@
   <script>
     window.MathJax = {
       tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
-      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
     };
   </script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async id="MathJax-script"></script>
@@ -40,8 +40,8 @@
         <a href="index.html" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
 
           <div>
-            <div style="font-family:var(--font-display); font-size:15px; font-weight:700; color:var(--text-primary);">ECE Question Bank</div>
-            <div style="font-size:11px; color:var(--text-muted);">Admin Upload Portal</div>
+            <div style="font-family:var(--font-display); font-size:15px; font-weight:700; color:#ffffff;">ECE Question Bank</div>
+            <div style="font-size:11px; color:rgba(255,255,255,0.7);">Admin Upload Portal</div>
           </div>
         </a>
       </div>
@@ -49,7 +49,11 @@
       <div style="display:flex; align-items:center; gap:8px;">
         <div class="user-avatar" id="uploadUserAvatar" title="Admin">A</div>
         <span class="user-name" id="uploadUserName">admin</span>
-        <a href="index.html" class="btn btn-ghost btn-sm" style="margin-left:8px;">
+        <button class="btn btn-ghost btn-sm" onclick="openAiSettingsModal()" style="margin-left:8px;" title="AI Settings">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          AI Settings
+        </button>
+        <a href="index.html" class="btn btn-ghost btn-sm">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           View Bank
         </a>
@@ -78,7 +82,13 @@
 
     <!-- Format guide -->
     <div class="format-guide">
-      <div class="format-guide-title">📋 Question Format Guide</div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
+        <div class="format-guide-title" style="margin-bottom:0;">📋 Question Format Guide</div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openHelpModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          LaTeX Cheatsheet
+        </button>
+      </div>
       <ul>
         <li>Use <code>$...$</code> for inline LaTeX math (e.g., <code>$V = IR$</code>)</li>
         <li>Use <code>$$...$$</code> for block equations (e.g., <code>$$\nabla \times E = -\frac{\partial B}{\partial t}$$</code>)</li>
@@ -87,9 +97,7 @@
         <li>Upload circuit diagrams, figures, or tables as image files (PNG/JPG/SVG)</li>
         <li>Exam type: <strong>Term</strong> = End-term exam &nbsp;|&nbsp; <strong>CT</strong> = Class Test</li>
       </ul>
-      <main class="upload-main" id="uploadMain">
-    
-
+    </div>
 
     <!-- Global form error -->
     <div class="form-error show" id="formError" style="font-size:13px; margin-bottom:12px; display:none;"></div>
@@ -227,6 +235,28 @@
         </div>
       </div>
 
+      <!-- ─── AI MAGIC IMPORT ─────────────────────── -->
+      <div class="upload-section ai-magic-section">
+        <div class="upload-section-body" style="padding: 2rem; text-align: center; position: relative;">
+          <div style="margin-bottom: 16px;">
+            <div style="font-size:32px; margin-bottom:8px;">✨</div>
+            <h3 style="margin:0; font-family:var(--font-display); font-weight:700; color:var(--admin-text); font-size:18px;">AI Magic Auto-Fill</h3>
+            <p style="margin:8px 0 0; font-size:13px; color:var(--text-muted); max-width:500px; margin-inline:auto;">Upload an image of an exam paper (or multiple). Gemini AI will instantly parse the text, format the math in LaTeX, and automatically fill the Section A & B rows below.</p>
+          </div>
+          
+          <div class="magic-dropzone" id="magicDropzone">
+            <input type="file" id="magicFileInput" accept="image/*" multiple onchange="handleMagicUpload(event)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom:8px; color:var(--admin-accent);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <div style="font-size:14px; font-weight:600; color:var(--admin-text);">Upload Exam Photos</div>
+          </div>
+
+          <div id="magicLoading" style="display:none; padding:16px 0;">
+            <div class="ocr-spinner" style="border-top-color: #8b5cf6;"></div>
+            <div style="font-size:13px; font-weight:600; color:#8b5cf6; margin-top:12px;" id="magicStatus">Gemini AI is analyzing your paper...</div>
+          </div>
+        </div>
+      </div>
+
       <!-- Section 2: Section A Questions -->
       <div class="upload-section">
         <div class="upload-section-header">
@@ -300,12 +330,94 @@
 
   </main>
 
-  <footer class="site-footer" role="contentinfo">
-    <p>KU ECE Question Bank — Admin Portal &nbsp;•&nbsp; All uploads are stored securely.</p>
+  <footer class="site-footer" role="contentinfo" style="text-align: center;">
+    <p style="margin: 0; font-size: 14px; opacity: 0.8;">KU ECE Question Bank — Admin Portal &nbsp;•&nbsp; All uploads are stored securely.</p>
   </footer>
 
 
 </div><!-- .upload-page -->
+
+<!-- ─── HELP MODAL (LaTeX ONLY) ─────────────────────── -->
+<div class="help-modal-overlay" id="helpModal" style="display:none;">
+  <div class="help-modal-content">
+    <div class="help-modal-header">
+      <h2 style="margin:0; font-size:18px; font-weight:700;">LaTeX Cheatsheet</h2>
+      <button type="button" class="help-modal-close" onclick="closeHelpModal()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    
+    <div class="help-tab-content active" id="tab-latex">
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">Wrap inline equations in <code>$...$</code> and block equations in <code>$$...$$</code>. The preview below shows how they will look to students.</p>
+      
+      <table class="latex-table">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>LaTeX Syntax</th>
+            <th>Result Preview</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Fractions</td>
+            <td><code>\frac{a}{b}</code></td>
+            <td>$\frac{a}{b}$</td>
+          </tr>
+          <tr>
+            <td>Powers & Indices</td>
+            <td><code>x^2 + y_1</code></td>
+            <td>$x^2 + y_1$</td>
+          </tr>
+          <tr>
+            <td>Greek Letters</td>
+            <td><code>\alpha, \beta, \Omega</code></td>
+            <td>$\alpha, \beta, \Omega$</td>
+          </tr>
+          <tr>
+            <td>Square Roots</td>
+            <td><code>\sqrt{a^2 + b^2}</code></td>
+            <td>$\sqrt{a^2 + b^2}$</td>
+          </tr>
+          <tr>
+            <td>Integrals</td>
+            <td><code>\int_{0}^{\infty} x dx</code></td>
+            <td>$\int_{0}^{\infty} x dx$</td>
+          </tr>
+          <tr>
+            <td>Summations</td>
+            <td><code>\sum_{n=1}^{10} n^2</code></td>
+            <td>$\sum_{n=1}^{10} n^2$</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ─── AI SETTINGS MODAL ─────────────────────── -->
+<div class="help-modal-overlay" id="aiSettingsModal" style="display:none;">
+  <div class="help-modal-content" style="max-width: 450px;">
+    <div class="help-modal-header">
+      <h2 style="margin:0; font-size:18px; font-weight:700;">AI Configuration</h2>
+      <button type="button" class="help-modal-close" onclick="closeAiSettingsModal()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="upload-section-body">
+      <p style="font-size:13px; color:var(--text-muted); margin-top:0;">To use the Magic Auto-Fill feature, please provide your free Google Gemini API Key. This key is stored securely in your browser and is never sent to our servers.</p>
+      
+      <div class="form-group" style="margin-bottom: 20px;">
+        <label class="form-label" for="geminiApiKey">Gemini API Key</label>
+        <input type="password" id="geminiApiKey" class="form-control" placeholder="AIzaSy...">
+        <div class="form-hint"><a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--admin-accent); text-decoration:none;">Get a free API key from Google AI Studio</a></div>
+      </div>
+
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="saveAiSettings()">Save API Key</button>
+      <div id="aiSettingsStatus" style="font-size:12px; color:var(--admin-success); margin-top:10px; text-align:center; display:none;">Settings Saved!</div>
+    </div>
+  </div>
+</div>
 
 <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>

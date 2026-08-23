@@ -416,21 +416,8 @@
       }
 
       try {
-        // Upload images to Firebase Storage first
-        const processSectionImages = async (sectionArray) => {
-          for (const q of sectionArray) {
-            if (q.image && q.image.startsWith('data:image')) {
-              const blob = await (await fetch(q.image)).blob();
-              const file = new File([blob], `image_${Date.now()}.jpg`, { type: 'image/jpeg' });
-              const url = await window.FirebaseDB.uploadCircuitImage(file, paperId);
-              q.image = url; // replace base64 with URL
-            }
-          }
-        };
+        // Base64 images are now saved directly to Firestore to keep the app 100% free!
         
-        await processSectionImages(paper.secA);
-        await processSectionImages(paper.secB);
-
         await window.FirebaseDB.updatePaper(paperId, paper);
         // Update local array
         const idx = allPapers.findIndex(p => p.id === paperId);

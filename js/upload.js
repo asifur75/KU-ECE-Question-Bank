@@ -294,24 +294,7 @@ async function handleFormSubmit(e) {
     }
     if (!window.FirebaseDB) throw new Error('Firebase not available.');
 
-    // Upload images to Firebase Storage first
-    const processSectionImages = async (sectionArray) => {
-      for (const q of sectionArray) {
-        if (q.image && q.image.startsWith('data:image')) {
-          const blob = await (await fetch(q.image)).blob();
-          // generate a temporary fake file object with a name
-          const file = new File([blob], `image_${Date.now()}.jpg`, { type: 'image/jpeg' });
-          // we use a temporary "new" ID for folder prefix since paper isn't created yet, 
-          // or we can pass a random ID. We'll use paper.code + session
-          const tempFolder = `${paper.code || 'unknown'}_${Date.now()}`;
-          const url = await window.FirebaseDB.uploadCircuitImage(file, tempFolder);
-          q.image = url; // replace base64 with URL
-        }
-      }
-    };
-    
-    await processSectionImages(paper.secA);
-    await processSectionImages(paper.secB);
+    // Base64 images are now saved directly to Firestore to keep the app 100% free!
 
     const saved = await window.FirebaseDB.addPaper(paper);
     
@@ -404,3 +387,225 @@ window.addQuestionRow = addQuestionRow;
 window.removeRow = removeRow;
 window.handleRowImage = handleRowImage;
 window.removeRowImage = removeRowImage;
+
+// ─── HELP MODAL & OCR LOGIC ───────────────────────────────────
+
+function openHelpModal() {
+  const modal = document.getElementById('helpModal');
+  if (modal) {
+    modal.style.display = 'flex';
+    // Re-render MathJax inside modal to ensure it shows up correctly
+    if (window.MathJax) {
+      MathJax.typesetPromise([modal]);
+    }
+  }
+}
+
+function closeHelpModal() {
+  const modal = document.getElementById('helpModal');
+  if (modal) modal.style.display = 'none';
+}
+
+// Expose modal functions for inline onclick handlers
+window.openHelpModal = openHelpModal;
+window.closeHelpModal = closeHelpModal;
+
+// ─── AI SETTINGS & MAGIC UPLOAD ───────────────────────────────
+
+function openAiSettingsModal() {
+  const modal = document.getElementById('aiSettingsModal');
+  const input = document.getElementById('geminiApiKey');
+  const savedKey = localStorage.getItem('gemini_api_key');
+  
+  if (savedKey) input.value = savedKey;
+  if (modal) modal.style.display = 'flex';
+}
+
+function closeAiSettingsModal() {
+  const modal = document.getElementById('aiSettingsModal');
+  const status = document.getElementById('aiSettingsStatus');
+  if (modal) modal.style.display = 'none';
+  if (status) status.style.display = 'none';
+}
+
+function saveAiSettings() {
+  const input = document.getElementById('geminiApiKey');
+  const status = document.getElementById('aiSettingsStatus');
+  const key = input.value.trim();
+  
+  if (key) {
+    localStorage.setItem('gemini_api_key', key);
+    status.style.display = 'block';
+    setTimeout(() => {
+      closeAiSettingsModal();
+    }, 1500);
+  } else {
+    alert("Please enter a valid API key.");
+  }
+}
+
+async function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => {
+      const base64String = reader.result.split(',')[1];
+      resolve({
+        inlineData: {
+          data: base64String,
+          mimeType: file.type
+        }
+      });
+    };
+    reader.onerror = error => reject(error);
+  });
+}
+
+async function handleMagicUpload(e) {
+  const files = e.target.files;
+  if (!files || files.length === 0) return;
+
+  const apiKey = localStorage.getItem('gemini_api_key');
+  if (!apiKey) {
+    alert("Please configure your Gemini API Key in the AI Settings first.");
+    openAiSettingsModal();
+    e.target.value = '';
+    return;
+  }
+
+  const dropzone = document.getElementById('magicDropzone');
+  const loading = document.getElementById('magicLoading');
+  const status = document.getElementById('magicStatus');
+
+  dropzone.style.display = 'none';
+  loading.style.display = 'block';
+  status.textContent = "Processing images for AI...";
+
+  try {
+    // Read all images
+    const imageParts = [];
+    for (let i = 0; i < files.length; i++) {
+      const part = await fileToBase64(files[i]);
+      imageParts.push(part);
+    }
+
+    status.textContent = "Gemini AI is analyzing your paper...";
+
+    const prompt = `Analyze this exam paper. Extract all questions. Format all mathematical equations and symbols strictly in LaTeX (using $ for inline and $$ for block). Pay close attention to the question format (e.g. 1. (a), (b)... 2. (a)...).
+Identify which questions belong to Section A and which to Section B. If marks are present next to questions, extract them as numbers.
+Return the result strictly as a JSON object matching this exact schema, with no markdown code blocks wrapping it, just the raw JSON:
+{
+  "secA": [{ "num": "1(a)", "text": "Question text here...", "marks": 5 }],
+  "secB": [{ "num": "5(a)", "text": "Question text here...", "marks": 10 }]
+}`;
+
+    const requestBody = {
+      contents: [{
+        parts: [
+          { text: prompt },
+          ...imageParts
+        ]
+      }]
+    };
+
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${apiKey}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(requestBody)
+    });
+
+    if (!response.ok) {
+      const errBody = await response.json().catch(() => ({}));
+      const errMsg = errBody?.error?.message || `HTTP ${response.status}`;
+      throw new Error(`Gemini API error: ${errMsg}`);
+    }
+
+    const data = await response.json();
+    
+    // Check for blocked content
+    if (!data.candidates || data.candidates.length === 0) {
+      throw new Error('Gemini returned no candidates. The image may have been blocked by safety filters.');
+    }
+    
+    let jsonText = data.candidates[0].content.parts[0].text;
+    
+    // Robustly strip markdown code fences (```json ... ``` or ``` ... ```)
+    jsonText = jsonText.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+    
+    let parsedData;
+    try {
+      parsedData = JSON.parse(jsonText);
+    } catch (parseErr) {
+      console.error('Raw Gemini response:', jsonText);
+      throw new Error('AI returned invalid JSON. Raw response logged to console.');
+    }
+
+    status.textContent = "Auto-filling form...";
+
+    // Helper to fill a section
+    const fillSection = (sectionId, type, questions) => {
+      const container = document.getElementById(sectionId);
+      if (!container) return;
+      
+      // Clear existing empty rows
+      container.innerHTML = '';
+      
+      // Reset counter
+      if (type === 'A') rowCounterA = 0;
+      else rowCounterB = 0;
+
+      questions.forEach(q => {
+        addQuestionRow(sectionId, type);
+        const currentCounter = type === 'A' ? rowCounterA : rowCounterB;
+        
+        const numInput = document.querySelector(`input[name="q${type}_num_${currentCounter}"]`);
+        const textInput = document.querySelector(`textarea[name="q${type}_text_${currentCounter}"]`);
+        const marksInput = document.querySelector(`input[name="q${type}_marks_${currentCounter}"]`);
+
+        if (numInput) numInput.value = q.num || '';
+        if (textInput) textInput.value = q.text || '';
+        if (marksInput) marksInput.value = q.marks || '';
+      });
+    };
+
+    if (parsedData.secA && Array.isArray(parsedData.secA)) {
+      fillSection('secARows', 'A', parsedData.secA);
+    }
+    if (parsedData.secB && Array.isArray(parsedData.secB)) {
+      fillSection('secBRows', 'B', parsedData.secB);
+    }
+
+    // Trigger MathJax live preview if available
+    if (window.MathJax) {
+      setTimeout(() => {
+        document.querySelectorAll('textarea').forEach(ta => {
+          ta.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+      }, 500);
+    }
+
+    loading.style.display = 'none';
+    dropzone.style.display = 'block';
+    e.target.value = '';
+
+    // Show a quick success toast/alert
+    alert("✨ AI Magic Import Successful! Please review the extracted questions and LaTeX formatting.");
+
+  } catch (err) {
+    console.error('Magic Import Error:', err);
+    const errorMessage = err.message || 'Unknown error';
+    status.textContent = `Error: ${errorMessage}`;
+    alert(`AI Import Failed:\n\n${errorMessage}\n\nPlease check your API key in AI Settings and try again.`);
+    setTimeout(() => {
+      loading.style.display = 'none';
+      dropzone.style.display = 'block';
+      e.target.value = '';
+    }, 100);
+  }
+}
+
+// Expose new functions
+window.openAiSettingsModal = openAiSettingsModal;
+window.closeAiSettingsModal = closeAiSettingsModal;
+window.saveAiSettings = saveAiSettings;
+window.handleMagicUpload = handleMagicUpload;

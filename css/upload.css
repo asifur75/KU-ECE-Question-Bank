@@ -25,7 +25,7 @@
       color: white;
     }
     .upload-header-inner {
-      max-width: 1200px;
+      max-width: 1600px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -41,7 +41,7 @@
 
     /* Main Body */
     .upload-body {
-      max-width: 1000px;
+      max-width: 1600px;
       margin: 0 auto;
       padding: 2.5rem 2rem;
       width: 100%;
@@ -162,3 +162,64 @@
     .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 6px; }
     .btn-ghost { background: transparent; color: rgba(255,255,255,0.8); }
     .btn-ghost:hover { background: rgba(255,255,255,0.1); color: white; }
+
+    /* ─── HELP MODAL STYLES ────────────────────────────── */
+    .help-modal-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px);
+      z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .help-modal-content {
+      background: var(--admin-surface); width: 100%; max-width: 600px;
+      border-radius: 16px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      overflow: hidden; display: flex; flex-direction: column; max-height: 90vh;
+    }
+    .help-modal-header {
+      padding: 1.5rem; border-bottom: 1px solid var(--admin-border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .help-modal-close {
+      background: transparent; border: none; color: var(--admin-text-muted); cursor: pointer;
+      padding: 4px; border-radius: 4px; transition: 0.2s;
+    }
+    .help-modal-close:hover { background: var(--admin-bg); color: var(--admin-text); }
+    
+    .help-modal-tabs {
+      display: flex; border-bottom: 1px solid var(--admin-border); background: var(--admin-bg);
+    }
+    .help-tab {
+      flex: 1; padding: 12px; border: none; background: transparent; cursor: pointer;
+      font-size: 14px; font-weight: 600; color: var(--admin-text-muted); border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+    .help-tab.active { color: var(--admin-accent); border-bottom-color: var(--admin-accent); background: white; }
+    .help-tab:hover:not(.active) { color: var(--admin-text); background: rgba(0,0,0,0.02); }
+    
+    .help-tab-content { padding: 1.5rem; display: none; overflow-y: auto; }
+    .help-tab-content.active { display: block; }
+    
+    /* LaTeX Table */
+    .latex-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .latex-table th { text-align: left; padding: 8px 12px; background: var(--admin-bg); border-bottom: 1px solid var(--admin-border); color: var(--admin-text-muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    .latex-table td { padding: 12px; border-bottom: 1px solid var(--admin-border); vertical-align: middle; }
+    .latex-table code { font-family: 'JetBrains Mono', monospace; background: var(--admin-bg); padding: 2px 6px; border-radius: 4px; font-size: 12px; color: #334155; }
+    
+    /* OCR Dropzone (repurposed for AI Magic Dropzone) */
+    .magic-dropzone {
+      border: 2px dashed #8b5cf6; border-radius: 12px; padding: 2.5rem 1rem;
+      text-align: center; background: #f5f3ff; cursor: pointer; position: relative; transition: all 0.2s;
+    }
+    .magic-dropzone:hover { border-color: #7c3aed; background: #ede9fe; }
+    .magic-dropzone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    
+    .ai-magic-section {
+      border: 2px solid #8b5cf6;
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.15);
+      background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
+    }
+    
+    .ocr-spinner {
+      width: 24px; height: 24px; border: 3px solid var(--admin-border);
+      border-top-color: var(--admin-accent); border-radius: 50%;
+      animation: ocr-spin 1s linear infinite; margin: 0 auto;
+    }
+    @keyframes ocr-spin { to { transform: rotate(360deg); } }

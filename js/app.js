@@ -458,6 +458,23 @@ function openModal(paperId) {
           <h2 class="modal-title" id="modalTitle">${escHtml(paper.subject)}</h2>
           <p class="modal-subtitle">${paper.year ? escHtml(paper.year) + ' Year' : ''}${paper.term ? ', ' + escHtml(paper.term) + ' Term' : ''} &nbsp;•&nbsp; Session: ${escHtml(paper.session)}${(paper.totalMarks || paper.fullMarks) ? ' &nbsp;•&nbsp; ' + (paper.totalMarks || paper.fullMarks) + ' Marks' : ''}${paper.duration ? ' &nbsp;•&nbsp; ' + escHtml(paper.duration) : ''}</p>
         </div>
+        <button onclick="closeModal()" aria-label="Close" style="
+          position:absolute; top:16px; right:20px;
+          width:36px; height:36px;
+          border-radius:50%;
+          border:1.5px solid var(--border-mid, #e2e8f0);
+          background:rgba(255,255,255,0.9);
+          cursor:pointer;
+          display:flex; align-items:center; justify-content:center;
+          font-size:20px; line-height:1;
+          color:#64748b;
+          transition:all 0.18s;
+          box-shadow:0 2px 8px rgba(0,0,0,0.08);
+        "
+        onmouseover="this.style.background='#f1f5f9';this.style.color='#0f172a';this.style.borderColor='#94a3b8';"
+        onmouseout="this.style.background='rgba(255,255,255,0.9)';this.style.color='#64748b';this.style.borderColor='var(--border-mid,#e2e8f0)';">
+          &#x2715;
+        </button>
       </div>
       <div class="modal-body">
         ${(paper.secA || []).length ? `
@@ -558,7 +575,7 @@ function openPrintWindow(paper, section) {
       <div class="q-content">
         <div>${(q.text || '').replace(/\\n|\n/g, '<br/>')}</div>
         ${tableHtml}
-        ${q.image ? `<div class="q-fig"><img src="${q.image}" /><div class="q-fig-caption">Fig: ${escHtml(q.num)}</div></div>` : ''}
+        ${q.image ? `<div class="q-fig"><img src="${q.image}" /></div>` : ''}
       </div>
       <div class="q-marks">${String(q.marks).padStart(2, '0')}</div>
     </div>`;
@@ -638,7 +655,7 @@ function openPrintWindow(paper, section) {
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async><\/script>
 </head>
 <body>
-  <div class="text-right" style="margin-bottom: 10px;">Date: ${escHtml(paper.date || '')}</div>
+  <div class="text-right" style="margin-bottom: 10px;">Date: ${escHtml(formatDateDMY(paper.date || ''))}</div>
 
   <div class="header text-center fw-bold">
     <div class="line">${escHtml(paper.year || '4th')} Year, ${escHtml(paper.term || '1st')} Term Examination; Session: ${escHtml(paper.session)}</div>
@@ -702,6 +719,16 @@ function showToast(message, type = 'info') {
 }
 
 // ─── Utilities ────────────────────────────────────────────────
+function formatDateDMY(dateStr) {
+  if (!dateStr) return '';
+  // Handle ISO format yyyy-mm-dd
+  const parts = dateStr.split('-');
+  if (parts.length === 3) {
+    const [yyyy, mm, dd] = parts;
+    return `${dd}/${mm}/${yyyy}`;
+  }
+  return dateStr; // return as-is if not in expected format
+}
 function escHtml(str) {
   if (!str) return '';
   return String(str)

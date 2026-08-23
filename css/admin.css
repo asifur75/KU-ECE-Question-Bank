@@ -83,7 +83,7 @@ body {
 .sidebar-item svg { flex-shrink: 0; }
 
 /* ── Main ── */
-.admin-main { flex: 1; padding: 2.5rem 3rem; overflow-x: hidden; max-width: 1400px; margin: 0 auto; }
+.admin-main { flex: 1; padding: 2.5rem 3rem; overflow-x: hidden; max-width: 1760px; margin: 0 auto; }
 
 /* ── Stats bar ── */
 .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
