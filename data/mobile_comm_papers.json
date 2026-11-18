@@ -1,0 +1,672 @@
+[
+  {
+    "id": "ece4209_2023_2024",
+    "subject": "Mobile Communication Engineering",
+    "code": "ECE 4209",
+    "courseCode": "ECE 4209",
+    "credit": "03",
+    "session": "2023-2024",
+    "examType": "Term",
+    "year": "4th",
+    "term": "2nd",
+    "totalMarks": 60,
+    "fullMarks": 60,
+    "duration": "03 Hours",
+    "date": "2025-11-09",
+    "secA": [
+      {
+        "num": "1. (a)",
+        "text": "Define fractional frequency reuse and dynamic channel assignment.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Draw the co-channel cells of a cellular system with a cluster size of 9.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "For a cluster size of 12, compare the S/I ratio that considers co-channel cells of the first tier only with the S/I ratio that considers co-channel cells of both the first and second tiers.",
+        "marks": 4
+      },
+      {
+        "num": "2. (a)",
+        "text": "Write the name of the techniques that increase the capacity and improve the coverage of a cellular system. Describe one of them with necessary figure.",
+        "marks": 4
+      },
+      {
+        "num": "(b)",
+        "text": "Suppose a minimum S/I ratio of 19.5 dB is required for the satisfactory level of performance in a cellular system. Calculate the frequency reuse ratio and cluster size for the possible highest capacity, if the path loss exponent is 4.\n(i) consider equidistance co-channel cells of the first tier only\n(ii) consider the highest interference in worst case scenario (first tier only)\nFor both cases (i) and (ii), assume the use of either omnidirectional or sectored antennas, as appropriate, to maintain the required minimum S/I ratio while achieving maximum capacity.",
+        "marks": 6
+      },
+      {
+        "num": "3. (a)",
+        "text": "How is the half-rate TCH achieved?",
+        "marks": 2
+      },
+      {
+        "num": "(b)",
+        "text": "Define coherence bandwidth and coherence time. If the coherence bandwidth is 50 MHz, what should be the maximum transmission rate for the channel to experience frequency-flat fading?",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "Define and classify bursts in GSM. Describe the contents and functions of normal bursts.",
+        "marks": 4
+      },
+      {
+        "num": "4. (a)",
+        "text": "Define LFSR? Discuss the generation of code sequence generation using LFSR.",
+        "marks": 4
+      },
+      {
+        "num": "(b)",
+        "text": "Explain the Direct Sequence Spread Spectrum (DSSS) technique with the required block diagram of the transmitter and receiver",
+        "marks": 6
+      }
+    ],
+    "secB": [
+      {
+        "num": "1. (a)",
+        "text": "Write the equation for received power taking path loss into account. Define path-loss exponent. What is the relationship of autocorrelation coefficient of a channel with its power delay profile?",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Consider an outdoor small cell with a carrier frequency of 3 MHz, cell radius of 15 m, and isotropic antennas. Under the free-space path loss model, what transmit power is required at the base station in order for a terminal at the cell edge to have a received power of 0.2 micro watt? In this context, discuss the effect of increasing the carrier frequency on the free-space path loss.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "Differentiate between large-scale and small-scale fading in wireless communication.",
+        "marks": 3
+      },
+      {
+        "num": "2. (a)",
+        "text": "Define channel capacity for an AWGN channel. Show that $\\lim_{B \\to \\infty} C = 1.44 \\frac{S}{N_0}$, when notations have their usual meaning.\nWith a noise power spectral density of 5 joules/sec/Hz and a transmission rate of 2 bits/sec, calculate the energy efficiency.",
+        "marks": 4
+      },
+      {
+        "num": "(b)",
+        "text": "Define equalization. Compare zero-forcing, MMSE, and maximum-likelihood equalization.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Define diversity order. Why is it an important performance indicator? Differentiate between transmit and receive diversity. Name two techniques to provide transmit and receive diversity.",
+        "marks": 3
+      },
+      {
+        "num": "3. (a)",
+        "text": "Consider the set of codewords given by {1001, 0010, 1111, 0110}, calculate the error detection and the error correction capabilities of the code.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Compute the codeword corresponding to the data 1101001 using a 11/7 Hamming code.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "What are the advantages of using DFT and IDFT in OFDM modulation schemes?",
+        "marks": 4
+      },
+      {
+        "num": "4. (a)",
+        "text": "Draw a schematic diagram of an OFDM transceiver and describe the transceiver architecture.",
+        "marks": 6
+      },
+      {
+        "num": "(b)",
+        "text": "Explain the concept of channel coding and describe the three basic coding techniques proposed by Brennan. Compare these techniques.",
+        "marks": 4
+      }
+    ]
+  },
+  {
+    "id": "ece4209_2022_2023",
+    "subject": "Mobile Communication Engineering",
+    "code": "ECE 4209",
+    "courseCode": "ECE 4209",
+    "credit": "03",
+    "session": "2022-2023",
+    "examType": "Term",
+    "year": "4th",
+    "term": "2nd",
+    "totalMarks": 60,
+    "fullMarks": 60,
+    "duration": "03 Hours",
+    "date": "2024-12-31",
+    "secA": [
+      {
+        "num": "1. (a)",
+        "text": "Describe the hand-off process with figure. What is the significance of threshold margin on handoff procedures?",
+        "marks": 4
+      },
+      {
+        "num": "(b)",
+        "text": "Why is umbrella cell approach used in cellular communication system? How can it help to reduce overloading of the system?",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "How can we calculate the cluster size? For several cluster sizes, calculate the co-channel reuse ratio.",
+        "marks": 3
+      },
+      {
+        "num": "2. (a)",
+        "text": "Define coherence bandwidth. If the coherence bandwidth is 50 MHz, what should be the maximum transmission rate for the channel to experience frequency-flat fading?",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Consider the multipath power profile of a wireless channel with $L = 4$ multipath components: delays at 0 $\\mu$s (0 dB), 1 $\\mu$s (-10 dB), 3 $\\mu$s (-20 dB), and 5 $\\mu$s (0 dB). Compute the RMS delay spread, $\\sigma_{\\tau}^{\\text{RMS}}$ for this wireless channel.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "Mention the factors influencing small-scale fading. Classify small scale fading based on Doppler speed.",
+        "marks": 3
+      },
+      {
+        "num": "3. (a)",
+        "text": "Why CDMA systems are termed as spread spectrum technique. Justify your answer with the code length $N = 4$.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "If the voice activity factor is assumed to have a value of 5/8, and 5 sectors per cell site are used, what will be the SNR increase and what will be the percent increase in the number of users?",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Generate the PN sequence with the linear feedback shift register where the initial input is 0011. Investigate whether the resultant sequence supports the balance property as well as the run-length property or not.",
+        "marks": 4
+      },
+      {
+        "num": "4. (a)",
+        "text": "Explain the near-far problem of CDMA system with proper sketching. Mention a technique to minimize this problem.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Briefly describe the Frequency Hopping and Direct Sequence Spread Spectrum techniques. Which technique provides better performance in a noisy environment and why?",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "In a single-cell CDMA system, for a minimum acceptable bit energy-to-noise ratio of 10 dB determine the maximum number of users using (i) omnidirectional base station antennas and no voice activity detection, and (ii) three-sector antennas at the base station and activity detection with $\\alpha = 3/8$. The processing gain of the system is 150.",
+        "marks": 3
+      }
+    ],
+    "secB": [
+      {
+        "num": "5. (a)",
+        "text": "Define path loss and shadowing. Write the formulae relating to Okumura and Hata model. Compare these two models",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Consider an outdoor small cell with a carrier frequency of 6 MHz, cell radius of 15 m, and isotropic antennas. Under the free-space path loss model, what transmit power is required at the base station for a terminal at the cell edge to have received power of 0.2 microwatts? Discuss the effect of increasing the carrier frequency to 12 MHz on the received power.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "Under which scenario Rician channel model is particularly relevant? In which condition a Rician fading model can be approximated as a Rayleigh fading model?",
+        "marks": 3
+      },
+      {
+        "num": "6. (a)",
+        "text": "Define Shannon channel capacity. Write down the expressions for channel capacity for an AWGN channel and for a frequency selective channel.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Why is equalization required? Mention the names of two linear and two nonlinear equalizers. How does maximum likelihood estimation work?",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Define diversity order. Describe the diversity combining techniques proposed by Brennan. Compare equal gain combining and selection combining.",
+        "marks": 4
+      },
+      {
+        "num": "7. (a)",
+        "text": "What are the purposes of using error control coding in wireless channels?",
+        "marks": 2
+      },
+      {
+        "num": "(b)",
+        "text": "All Hamming codes have a minimum distance of 3. What are the error correction and error detection capabilities of a Hamming code? Consider a (7, 4) cyclic code generator polynomial $g(X) = 1 + X^2 + X^3$. Determine if the codewords described by polynomials $c_1(X) = 1 + X^2 + X^5 + X^6$ and $c_2(X) = 1 + X^2 + X^3 + X^5 + X^6$ are valid codewords for this generator polynomial.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "Explain a convolutional encoder. Using a Viterbi decoder for a CC (2,1,1), calculate the message bits transmitted if the received sequence is: $\\check{c} = 11\\ 10\\ 01\\ 11$",
+        "marks": 4
+      },
+      {
+        "num": "8. (a)",
+        "text": "What is OFDM? What are its advantages and disadvantages?",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "What is the importance of appending cyclic prefixes? Why are DFT and IDFT important for OFDM? Mention the names of some next-generation modulation schemes.",
+        "marks": 7
+      }
+    ]
+  },
+  {
+    "id": "ece4209_2021_2022",
+    "subject": "Mobile Communication Engineering",
+    "code": "ECE 4209",
+    "courseCode": "ECE 4209",
+    "credit": "03",
+    "session": "2021-2022",
+    "examType": "Term",
+    "year": "4th",
+    "term": "2nd",
+    "totalMarks": 60,
+    "fullMarks": 60,
+    "duration": "03 Hours",
+    "date": "2023-11-12",
+    "secA": [
+      {
+        "num": "1. (a)",
+        "text": "Explain how the adjacent and co-channel interference cause performance degradation in cellular systems. Discuss some mechanisms to minimize these interferences to improve the system performance.",
+        "marks": 4
+      },
+      {
+        "num": "(b)",
+        "text": "Mention some of the techniques to improve the capacity of cellular systems. Prove – “the transmit power must be reduced to 1/16 times of the original power, if the cell radius is reduced to 1/2 of the original size.”",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Why handoff is necessary for wireless communication techniques? Discuss a method by which the number of handoffs can be minimized for high speed users.",
+        "marks": 3
+      },
+      {
+        "num": "2. (a)",
+        "text": "Consider a wireless signal with a carrier frequency of $f_c = 850\\text{ MHz}$, which is transmitted over a wireless channel that results in $L = 4$ multiple components at delays of 201, 513, 819, 1223 ns and corresponding to received signal amplitudes of 1, 0.6, 0.3, 0.2 V respectively. Derive the corresponding received signal with the narrowband assumption.",
+        "marks": 4
+      },
+      {
+        "num": "(b)",
+        "text": "Discuss why the rms delay spread matric is more realistic indicator than the maximum delay spread matric in wireless channel modelling.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Define coherence bandwidth and explain the relationship between coherence bandwidth and the delay spread of any wireless channel.",
+        "marks": 3
+      },
+      {
+        "num": "3. (a)",
+        "text": "Explain why the codes in CDMA need to be orthogonal to each other. In a CDMA system, given the symbol rate for user 1 is 2 kbps, corresponding code comprises of 8 bit, determine the bandwidth of the system.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Verify the run-length and correlation property of a CDMA system for the PN sequence:\n$$-1\\ -1\\ -1\\ +1\\ +1\\ -1\\ +1\\ +1\\ -1\\ +1\\ -1\\ +1$$",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "How the disruption by jammer occurs in wireless communication system? Discuss the mechanism of jammer suppression in CDMA systems to overcome this problem.",
+        "marks": 3
+      },
+      {
+        "num": "4. (a)",
+        "text": "Consider a vehicle moving at 6 miles per hour at an angle of $\\theta = 30^\\circ$ with the line joining the base station. Compute the Doppler shift of the received signal at a carrier frequency of $f_c = 1850\\text{ MHz}$.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Define spread spectrum multiple access. Draw the block diagram of frequency hopping spread spectrum and explain the working principle.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Prove that the number of users that can access the system in a CDMA network at a time, is given by $N = 1 + \\frac{W/R}{E_b/N_o} - (\\eta/s)$ where the symbols have their usual meaning.",
+        "marks": 4
+      }
+    ],
+    "secB": [
+      {
+        "num": "5. (a)",
+        "text": "Define shadowing and path loss. Provide a critical analysis of the Okumura and the Hata models to show their differences.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "What are the relationship of autocorrelation coefficient of a channel and its power delay profile? Consider an outdoor small cell with a carrier frequency of 3 MHz, cell radius of 15 m, and isotropic antennas. Under the free-space path loss model, what transmit power is required at the base station in order for a terminal at the cell edge to have a received power of 0.2 micro watt? Discuss the effect of increasing the carrier frequency on the received power.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "How do you generate Rayleigh and Rician channel models? What is Rician K-factor and what is the value of this K-factor for a Rayleigh channel?",
+        "marks": 3
+      },
+      {
+        "num": "6. (a)",
+        "text": "Define Shannon channel capacity for an AWGN channel. How can we compute the capacity of a frequency selective channel? Show that the energy efficiency of an AWGN channel decreases with capacity.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Define and classify equalization. Differentiate between MMSE equalizer and maximum-likelihood sequence estimator.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Describe the three receive diversity schemes of Brennan. Define diversity order and analyze its effect on the error performance.",
+        "marks": 4
+      },
+      {
+        "num": "7. (a)",
+        "text": "How is a message encoded by Hamming code? If the minimum Hamming distance between two codewords is 4, calculate the error detection and the error correction capabilities of the code.",
+        "marks": 2
+      },
+      {
+        "num": "(b)",
+        "text": "Explain, in short, the iterative decoding process of a Turbo decoder with the help of a schematic diagram of the decoder.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Explain a convolutional encoder. Using a Viterbi decoder for a CC (2,1,1), calculate the message bits transmitted, if the received sequence is: $\\check{c} = 11\\ 10\\ 01\\ 11$",
+        "marks": 5
+      },
+      {
+        "num": "8. (a)",
+        "text": "Why is multicarrier modulation important? Mention the names of several multicarrier modulation techniques.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "What are the benefits and disadvantages of OFDM system? Show that using cyclic prefix aided OFDM, a frequency selective channel may be converted to a number of parallel sub-channels.",
+        "marks": 7
+      }
+    ]
+  },
+  {
+    "id": "ece4209_2020_2021",
+    "subject": "Mobile Communication Engineering",
+    "code": "ECE 4209",
+    "courseCode": "ECE 4209",
+    "credit": "03",
+    "session": "2020-2021",
+    "examType": "Term",
+    "year": "4th",
+    "term": "2nd",
+    "totalMarks": 60,
+    "fullMarks": 60,
+    "duration": "03 Hours",
+    "date": "2022-11-14",
+    "secA": [
+      {
+        "num": "1. (a)",
+        "text": "Make contrast between wired and wireless communication.",
+        "marks": 2
+      },
+      {
+        "num": "(b)",
+        "text": "Define attenuation factor and interpret “AWGN” channel.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Consider a wireless signal with a carrier frequency of 850 MHz, transmitted over a wireless channel that results in $L = 4$ multipath components at delays of 201, 513, 819, and 1223 ns. The corresponding received signal amplitudes are 1, 0.6, 0.3, and 0.2, respectively. Develop the expression for the received baseband signal $y_b(t)$ if the transmitted baseband signal is $s_b(t)$.",
+        "marks": 5
+      },
+      {
+        "num": "2. (a)",
+        "text": "Consider the transmission of $L^{(p)}$ pilot symbols $x^{(p)}(1)$ and their corresponding received signal $y^{(p)}$ across the standard Rayleigh fading wireless channels as:\n$$y^{(p)} = \\begin{bmatrix} -0.7850 + j0.3631 \\\\ 0.4072 + j0.7757 \\\\ 0.8004 - j0.4359 \\\\ 0.4464 + j0.8222 \\end{bmatrix}, \\quad x^{(p)} = \\frac{1}{\\sqrt{2}} \\begin{bmatrix} -1 + j \\\\ 1 + j \\\\ 1 - j \\\\ 1 + j \\end{bmatrix}$$\nConsider the noise is AWGN. Estimate the fading channel coefficient $h$.",
+        "marks": 4
+      },
+      {
+        "num": "(b)",
+        "text": "Explain the concept of coherence bandwidth in wireless communication. Connect the relation between:\n(i) Coherence bandwidth and flat fading\n(ii) Coherence bandwidth and frequency selective fading",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "Summarize the differences between direct and packet switching.",
+        "marks": 2
+      },
+      {
+        "num": "3. (a)",
+        "text": "Consider the GSM system in which the C/I of 18 dB is required for the accepted voice quality. What should be the cluster size of the system? Assume $\\gamma = 4$. What will be the cluster size of the GSM system in which C/I of 12 dB is required.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Show that the signal-to-interference-noise power ratio (SINR) for a CDMA system is:\n$$\\text{SINR} = \\frac{N P_0}{\\sum_{k=0}^{\\infty} P_k + \\sigma_n^2}$$",
+        "marks": 5
+      },
+      {
+        "num": "(c)",
+        "text": "What will be the PN sequences for the linear-feedback-shift register shown with initial input 1111: with feedback taps $X_1 = X_{i-3} \\oplus X_{i-4}$.",
+        "marks": 2
+      },
+      {
+        "num": "4. (a)",
+        "text": "Illustrate the difference between soft and hard hand off.",
+        "marks": 2
+      },
+      {
+        "num": "(b)",
+        "text": "Explain the following terms:\n(i) Balance property of PN sequences\n(ii) Correlation property of PN sequences.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Briefly explain the near-far problem and power control of the CDMA system with necessary sketching.",
+        "marks": 5
+      }
+    ],
+    "secB": [
+      {
+        "num": "5. (a)",
+        "text": "Prove the following expression for the optimal MIMO $C$ capacity:\n$$C = \\sum_{i=1}^r \\log_2\\left(1 + \\frac{P_i \\sigma_i^2}{\\sigma_n^2}\\right)$$",
+        "marks": 5
+      },
+      {
+        "num": "(b)",
+        "text": "Compute the MIMO zero-forcing receiver for the channel matrix $H$ given as:\n$$H = \\begin{bmatrix} 2 & 3 \\\\ 1 & 3 \\\\ 4 & 2 \\end{bmatrix}$$",
+        "marks": 5
+      },
+      {
+        "num": "6. (a)",
+        "text": "Prove that $f(x)$ and $g(x)$ are orthogonal for $-\\pi \\le x \\le \\pi$, where $f(x) = \\cos mx$ and $g(x) = \\cos nx$. Also, write down the advantages of OFDM.",
+        "marks": 2
+      },
+      {
+        "num": "(b)",
+        "text": "Mathematically explain the demodulation of message bits in the case of an OFDM system and draw the demodulator block diagram in principle for an OFDM system using $M$ number of subcarriers.",
+        "marks": 5
+      },
+      {
+        "num": "(c)",
+        "text": "Prove that the multicarrier modulation of the OFDM system can be implemented by 3 IDFT.",
+        "marks": 3
+      },
+      {
+        "num": "7. (a)",
+        "text": "Draw the GSM architecture and shortly explain the functions of each component of it.",
+        "marks": 4
+      },
+      {
+        "num": "(b)",
+        "text": "Estimate the number of times the cluster of size 4 has to be replicated in order to approximately cover the entire service area of $1569\\text{ km}^2$ with adequate number of uniform-sized cells of $7\\text{ km}^2$ each.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "What do you mean by MANET? Draw the LTE network architecture.",
+        "marks": 3
+      },
+      {
+        "num": "8. (a)",
+        "text": "Write down the necessity of paging. Which channel is used by the MS to respond to a paging signal?",
+        "marks": 2
+      },
+      {
+        "num": "(b)",
+        "text": "Estimate the number of radio channels provided by the GSM 1800.",
+        "marks": 2
+      },
+      {
+        "num": "(c)",
+        "text": "What are the eight stages of the GSM transmission process? What do you mean by mobile IP?",
+        "marks": 2
+      },
+      {
+        "num": "(d)",
+        "text": "Draw the cycle of the cell planning process. How many three-sector sites will be required for a network with the following parameters?\nNumber of subscribers: 9,834; available frequencies: 45; cell pattern: 5/15; GOS: 2%; number of calls per hour: 4; average call time in seconds: 90.\n(Use Erlang table for 2% GOS: for 18 channels E=11.491, 19 channels E=12.333, 20 channels E=13.182, 21 channels E=14.036, 22 channels E=14.896, 23 channels E=15.761, 24 channels E=16.631).",
+        "marks": 4
+      }
+    ]
+  },
+  {
+    "id": "ece4209_2019_2020",
+    "subject": "Mobile Communication Engineering",
+    "code": "ECE 4209",
+    "courseCode": "ECE 4209",
+    "credit": "03",
+    "session": "2019-2020",
+    "examType": "Term",
+    "year": "4th",
+    "term": "2nd",
+    "totalMarks": 60,
+    "fullMarks": 60,
+    "duration": "03 Hours",
+    "date": "2021-12-06",
+    "secA": [
+      {
+        "num": "1. (a)",
+        "text": "What do you understand by “AWGN” channel?",
+        "marks": 1
+      },
+      {
+        "num": "(b)",
+        "text": "What do you understand by communication channel?",
+        "marks": 1
+      },
+      {
+        "num": "(c)",
+        "text": "Write down the names of the channel assignment strategies. Describe them in brief.",
+        "marks": 3
+      },
+      {
+        "num": "(d)",
+        "text": "Consider the multipath power profile of a wireless channel with $L = 4$ multipath components at delays 0, 1, 3, 5 $\\mu$s and powers -40 dB, -10 dB, -20 dB. Compute the RMS delay spread $\\sigma_\\tau^{\\text{RMS}}$ for the wireless channel.",
+        "marks": 5
+      },
+      {
+        "num": "2. (a)",
+        "text": "Write short notes on the following topics: (i) 1G (ii) 4G (iii) 5G.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Describe following graph (BER vs $(E_b/N_0)$ dB showing curves A and B). Also comment among the two curves A and B, which one is better.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Describe circuit switching and packet switching.",
+        "marks": 4
+      },
+      {
+        "num": "3. (a)",
+        "text": "Write a few names of different cell shape. Which shape of the cell is best and why?",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Explain how cell splitting and sectoring can improve system capacity.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Derive the following equation:\n$$q = \\left[6 \\left(\\frac{S}{I}\\right)\\right]^{1/n}$$\nwhere the symbols have their usual meaning. Consider 6 co-channel cells.",
+        "marks": 4
+      },
+      {
+        "num": "4. (a)",
+        "text": "Define handoff. Describe the hand-off procedure with figure. What is the significance of the threshold margin on handoff procedures?",
+        "marks": 4
+      },
+      {
+        "num": "(b)",
+        "text": "Consider a cellular system in which the total available voice channels to handle the traffic are 1200. The area of each cell is $9\\text{ km}^2$ and the total coverage area of the system is $3600\\text{ km}^2$.\n(i) Calculate the system capacity if the cluster size is 4.\n(ii) Calculate the system capacity if the cluster size is 7. Does decreasing the reuse factor increase the system capacity? Explain.\n(iii) How many times should a cluster & size 7 be replicated to cover the entire cellular area?",
+        "marks": 5
+      },
+      {
+        "num": "(c)",
+        "text": "What do you understand by flat fading?",
+        "marks": 1
+      }
+    ],
+    "secB": [
+      {
+        "num": "5. (a)",
+        "text": "What is CDMA? Describe the basic mechanism of CDMA.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Describe some important features of FDMA.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "There is a GSM system in Khulna, which is a TDMA/FDD system that uses 30 MHz for the forward link which is broken into radio channels of 180 kHz. If 8 speech channels are supported on a single radio channel and if the guard band is 15 kHz, calculate the number of simultaneous users that can be accommodated in that system.",
+        "marks": 4
+      },
+      {
+        "num": "6. (a)",
+        "text": "Define spread spectrum multiple access. Describe the transmitter of FHSS with necessary block diagram.",
+        "marks": 5
+      },
+      {
+        "num": "(b)",
+        "text": "Derive the equation to find out the radio capacity of a cellular system in terms of carrier-to-interference ratio.",
+        "marks": 5
+      },
+      {
+        "num": "7. (a)",
+        "text": "Describe time alignment problem in GSM.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "What is MIMO system? Write the generalize equation of a MIMO system.",
+        "marks": 2
+      },
+      {
+        "num": "(c)",
+        "text": "Describe the first level and second level of Interleaving with necessary figure. Describe the necessity of this Interleaving.",
+        "marks": 5
+      },
+      {
+        "num": "8. (a)",
+        "text": "Describe the main functions of the authentication center (AUC) in GSM.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Describe the step by step procedure of handover between cells controlled by the same BSC.",
+        "marks": 5
+      },
+      {
+        "num": "(c)",
+        "text": "What is SDH? What do you understand by uplink frequency in GSM system?",
+        "marks": 2
+      }
+    ]
+  }
+]

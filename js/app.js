@@ -323,10 +323,15 @@ function bindEvents() {
       if (State.filters.examType === val) {
         State.filters.examType = ''; // toggle off
         chip.classList.remove('active');
+        chip.setAttribute('aria-pressed', 'false');
       } else {
         State.filters.examType = val;
-        document.querySelectorAll('.type-chip').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.type-chip').forEach(c => {
+          c.classList.remove('active');
+          c.setAttribute('aria-pressed', 'false');
+        });
         chip.classList.add('active');
+        chip.setAttribute('aria-pressed', 'true');
       }
       applyFilters();
     });
@@ -358,7 +363,7 @@ function clearFilters() {
   const si = DOM.searchInput(); if (si) si.value = '';
   const sf = DOM.subjectFilter(); if (sf) sf.value = '';
   const ses = DOM.sessionFilter(); if (ses) ses.value = '';
-  document.querySelectorAll('.type-chip').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.type-chip').forEach(c => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
   applyFilters();
 }
 
@@ -387,7 +392,8 @@ function restoreFiltersFromURL() {
   if (params.get('type')) {
     State.filters.examType = params.get('type');
     document.querySelectorAll('.type-chip').forEach(c => {
-      if (c.dataset.type === State.filters.examType) c.classList.add('active');
+      if (c.dataset.type === State.filters.examType) { c.classList.add('active'); c.setAttribute('aria-pressed', 'true'); }
+      else c.setAttribute('aria-pressed', 'false');
     });
   }
   if (Object.values(State.filters).some(v => v)) applyFilters();
@@ -398,9 +404,13 @@ function updateResultsCount(count) {
   const el = DOM.resultsCount();
   if (!el) return;
   const total = State.allPapers.length;
-  el.innerHTML = count === total
-    ? `Showing all <strong>${total}</strong> papers`
-    : `Showing <strong>${count}</strong> of <strong>${total}</strong> papers`;
+  if (count === 0) {
+    el.innerHTML = `Showing <strong>0</strong> papers`;
+  } else {
+    el.innerHTML = count === total
+      ? `Showing all <strong>${total}</strong> papers`
+      : `Showing <strong>${count}</strong> of <strong>${total}</strong> papers`;
+  }
 }
 
 // ─── Auth UI sync ─────────────────────────────────────────────
@@ -623,7 +633,7 @@ function openPrintWindow(paper, section) {
     .q-num-col { display: flex; width: 65px; flex-shrink: 0; font-weight: bold; color:#000 !important; }
     .q-main-num { width: 25px; }
     .q-sub-num { width: 40px; }
-    .q-content { flex: 1; color:#000 !important; text-align: justify; }
+    .q-content { flex: 1; color:#000 !important; text-align: left; }
     .q-marks { font-weight: bold; margin-left: 10px; color:#000 !important; white-space:nowrap; }
     .q-fig { text-align: center; margin-top: 8px; }
     .q-fig img { max-width: 55%; height: auto; max-height: 160px; display: block; margin: 0 auto; }
@@ -704,7 +714,7 @@ function showToast(message, type = 'info') {
   const container = DOM.toastContainer();
   if (!container) return;
 
-  const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+  const icons = { success: '✅', error: '❌', info: 'ℹ️', warning: '⚠️' };
   const toast = document.createElement('div');
   toast.className = `toast toast-${type}`;
   toast.innerHTML = `<span class="toast-icon">${icons[type] || 'ℹ️'}</span><span>${message}</span>`;

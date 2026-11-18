@@ -1,9 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Upload Question Paper — KU ECE Question Bank</title>
+  <link rel="icon" href="data:," />
+  <title>Upload Question Paper â€” KU ECE Question Bank</title>
   <meta name="description" content="Admin upload portal for adding new exam papers to the KU ECE Question Bank." />
   <meta name="robots" content="noindex, nofollow" />
 
@@ -20,7 +21,6 @@
     };
   </script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async id="MathJax-script"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
 
   <!-- Design System -->
   <link rel="stylesheet" href="css/style.css" />
@@ -30,9 +30,9 @@
 <body>
 <div class="upload-page">
 
-  <!-- ═══════════════════════════════════════════════
+  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
        UPLOAD HEADER
-  ═══════════════════════════════════════════════ -->
+  â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
   <header class="upload-header" role="banner">
     <div class="upload-header-inner">
       <!-- Brand -->
@@ -49,10 +49,10 @@
       <div style="display:flex; align-items:center; gap:8px;">
         <div class="user-avatar" id="uploadUserAvatar" title="Admin">A</div>
         <span class="user-name" id="uploadUserName">admin</span>
-        <button class="btn btn-ghost btn-sm" onclick="openAiSettingsModal()" style="margin-left:8px;" title="AI Settings">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-          AI Settings
-        </button>
+        <a href="admin.html" class="btn btn-ghost btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          Admin
+        </a>
         <a href="index.html" class="btn btn-ghost btn-sm">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           View Bank
@@ -65,9 +65,9 @@
     </div>
   </header>
 
-  <!-- ═══════════════════════════════════════════════
+  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
        UPLOAD BODY
-  ═══════════════════════════════════════════════ -->
+  â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
   <main class="upload-body" role="main">
 
     <!-- Page title -->
@@ -83,7 +83,7 @@
     <!-- Format guide -->
     <div class="format-guide">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
-        <div class="format-guide-title" style="margin-bottom:0;">📋 Question Format Guide</div>
+        <div class="format-guide-title" style="margin-bottom:0;">ðŸ“‹ Question Format Guide</div>
         <button type="button" class="btn btn-primary btn-sm" onclick="openHelpModal()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
           LaTeX Cheatsheet
@@ -100,9 +100,9 @@
     </div>
 
     <!-- Global form error -->
-    <div class="form-error show" id="formError" style="font-size:13px; margin-bottom:12px; display:none;"></div>
+    <div class="form-error" id="formError" style="font-size:13px; margin-bottom:12px; display:none;"></div>
 
-    <!-- ─── UPLOAD FORM ─────────────────────── -->
+    <!-- â”€â”€â”€ UPLOAD FORM â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
     <form id="uploadForm" novalidate>
 
       <!-- Section 1: Paper Info -->
@@ -151,7 +151,7 @@
             <!-- Session -->
             <div class="form-group">
               <label class="form-label" for="uploadSession">Academic Session *</label>
-              <input list="sessionOptions" id="uploadSession" name="uploadSession" class="form-control" placeholder="Select or type session…" required aria-required="true">
+              <input list="sessionOptions" id="uploadSession" name="uploadSession" class="form-control" placeholder="Select or type sessionâ€¦" required aria-required="true">
               <datalist id="sessionOptions"></datalist>
               <div class="form-error" id="uploadSessionError">Session is required.</div>
             </div>
@@ -160,7 +160,7 @@
             <div class="form-group">
               <label class="form-label" for="uploadExamType">Exam Type *</label>
               <select id="uploadExamType" name="uploadExamType" class="form-control" required aria-required="true">
-                <option value="">Select type…</option>
+                <option value="">Select typeâ€¦</option>
                 <option value="Term">Term (End-term Exam)</option>
                 <option value="CT">CT (Class Test)</option>
               </select>
@@ -171,7 +171,7 @@
             <div class="form-group">
               <label class="form-label" for="uploadYear">Academic Year *</label>
               <select id="uploadYear" name="uploadYear" class="form-control" required aria-required="true">
-                <option value="">Select Year…</option>
+                <option value="">Select Yearâ€¦</option>
                 <option value="1st">1st Year</option>
                 <option value="2nd">2nd Year</option>
                 <option value="3rd">3rd Year</option>
@@ -185,7 +185,7 @@
             <div class="form-group">
               <label class="form-label" for="uploadTerm">Academic Term</label>
               <select id="uploadTerm" name="uploadTerm" class="form-control">
-                <option value="">Select Term (Optional)…</option>
+                <option value="">Select Term (Optional)â€¦</option>
                 <option value="1st">1st Term</option>
                 <option value="2nd">2nd Term</option>
                 <option value="Special">Special Term</option>
@@ -235,33 +235,11 @@
         </div>
       </div>
 
-      <!-- ─── AI MAGIC IMPORT ─────────────────────── -->
-      <div class="upload-section ai-magic-section">
-        <div class="upload-section-body" style="padding: 2rem; text-align: center; position: relative;">
-          <div style="margin-bottom: 16px;">
-            <div style="font-size:32px; margin-bottom:8px;">✨</div>
-            <h3 style="margin:0; font-family:var(--font-display); font-weight:700; color:var(--admin-text); font-size:18px;">AI Magic Auto-Fill</h3>
-            <p style="margin:8px 0 0; font-size:13px; color:var(--text-muted); max-width:500px; margin-inline:auto;">Upload an image of an exam paper (or multiple). Gemini AI will instantly parse the text, format the math in LaTeX, and automatically fill the Section A & B rows below.</p>
-          </div>
-          
-          <div class="magic-dropzone" id="magicDropzone">
-            <input type="file" id="magicFileInput" accept="image/*" multiple onchange="handleMagicUpload(event)">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom:8px; color:var(--admin-accent);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <div style="font-size:14px; font-weight:600; color:var(--admin-text);">Upload Exam Photos</div>
-          </div>
-
-          <div id="magicLoading" style="display:none; padding:16px 0;">
-            <div class="ocr-spinner" style="border-top-color: #8b5cf6;"></div>
-            <div style="font-size:13px; font-weight:600; color:#8b5cf6; margin-top:12px;" id="magicStatus">Gemini AI is analyzing your paper...</div>
-          </div>
-        </div>
-      </div>
-
       <!-- Section 2: Section A Questions -->
       <div class="upload-section">
         <div class="upload-section-header">
           <div class="section-num section-num-a">A</div>
-          <span class="upload-section-title">Section A — Short Questions</span>
+          <span class="upload-section-title">Section A â€” Short Questions</span>
           <button type="button" class="btn btn-secondary btn-sm" style="margin-left:auto;"
             onclick="addQuestionRow('secARows','A')" id="addSecABtn">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -281,7 +259,7 @@
       <div class="upload-section">
         <div class="upload-section-header">
           <div class="section-num section-num-b">B</div>
-          <span class="upload-section-title">Section B — Broad Questions</span>
+          <span class="upload-section-title">Section B â€” Broad Questions</span>
           <button type="button" class="btn btn-secondary btn-sm" style="margin-left:auto;"
             onclick="addQuestionRow('secBRows','B')" id="addSecBBtn">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -311,9 +289,9 @@
 
     </form>
 
-    <!-- ─── SUCCESS STATE ──────────────────── -->
+    <!-- â”€â”€â”€ SUCCESS STATE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
     <div id="uploadSuccess">
-      <div class="success-icon">🎉</div>
+      <div class="success-icon">ðŸŽ‰</div>
       <h2 class="success-title">Question Paper Saved!</h2>
       <p class="success-text">The question paper has been successfully added to the KU ECE Question Bank and is now visible to all students.</p>
       <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
@@ -331,13 +309,13 @@
   </main>
 
   <footer class="site-footer" role="contentinfo" style="text-align: center;">
-    <p style="margin: 0; font-size: 14px; opacity: 0.8;">KU ECE Question Bank — Admin Portal &nbsp;•&nbsp; All uploads are stored securely.</p>
+    <p style="margin: 0; font-size: 14px; opacity: 0.8;">KU ECE Question Bank â€” Admin Portal &nbsp;â€¢&nbsp; All uploads are stored securely.</p>
   </footer>
 
 
 </div><!-- .upload-page -->
 
-<!-- ─── HELP MODAL (LaTeX ONLY) ─────────────────────── -->
+<!-- â”€â”€â”€ HELP MODAL (LaTeX ONLY) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
 <div class="help-modal-overlay" id="helpModal" style="display:none;">
   <div class="help-modal-content">
     <div class="help-modal-header">
@@ -395,28 +373,6 @@
   </div>
 </div>
 
-<!-- ─── AI SETTINGS MODAL ─────────────────────── -->
-<div class="help-modal-overlay" id="aiSettingsModal" style="display:none;">
-  <div class="help-modal-content" style="max-width: 450px;">
-    <div class="help-modal-header">
-      <h2 style="margin:0; font-size:18px; font-weight:700;">AI Configuration</h2>
-      <button type="button" class="help-modal-close" onclick="closeAiSettingsModal()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
-    </div>
-    <div class="upload-section-body">
-      <p style="font-size:13px; color:var(--text-muted); margin-top:0;">To use the Magic Auto-Fill feature, please provide your free Google Gemini API Key. This key is stored securely in your browser and is never sent to our servers.</p>
-      
-      <div class="form-group" style="margin-bottom: 20px;">
-        <label class="form-label" for="geminiApiKey">Gemini API Key</label>
-        <input type="password" id="geminiApiKey" class="form-control" placeholder="AIzaSy...">
-        <div class="form-hint"><a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--admin-accent); text-decoration:none;">Get a free API key from Google AI Studio</a></div>
-      </div>
-
-      <button type="button" class="btn btn-primary" style="width:100%;" onclick="saveAiSettings()">Save API Key</button>
-      <div id="aiSettingsStatus" style="font-size:12px; color:var(--admin-success); margin-top:10px; text-align:center; display:none;">Settings Saved!</div>
-    </div>
-  </div>
 </div>
 
 <!-- Scripts -->

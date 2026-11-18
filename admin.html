@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>Admin Dashboard — KU ECE Question Bank</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,8 +26,17 @@
 
   <!-- Top Bar -->
   <header class="admin-topbar">
-    <div class="brand">Admin Panel</div>
+    <div class="brand">Admin</div>
     <div class="spacer"></div>
+    <input type="file" id="batchJsonInput" accept=".json" style="display:none;" onchange="handleBatchJsonImport(event)" />
+    <button class="topbar-btn" onclick="document.getElementById('batchJsonInput').click()" title="Import questions from JSON file">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </svg>
+      Import JSON
+    </button>
     <a href="upload.html" class="topbar-btn primary">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="12" y1="5" x2="12" y2="19" />
@@ -52,8 +62,6 @@
   </header>
 
   <div class="admin-layout">
-    <!-- Main Content -->
-
     <!-- Main Content -->
     <main class="admin-main">
       <!-- Stats -->
@@ -219,7 +227,7 @@
     // ── Load Papers ──
     async function loadPapers() {
       allPapers = await window.FirebaseDB.getAllPapers();
-      
+
       const list = document.getElementById('editSubjectList');
       if (list) {
         list.innerHTML = '';
@@ -230,7 +238,7 @@
           list.appendChild(opt);
         });
       }
-      
+
       renderTable(allPapers);
       updateStats(allPapers);
     }
@@ -280,14 +288,18 @@
 
     // ── Search ──
     document.addEventListener('DOMContentLoaded', () => {
+      let searchDebounceTimer = null;
       document.getElementById('adminSearch').addEventListener('input', e => {
-        const q = e.target.value.toLowerCase();
-        const filtered = allPapers.filter(p =>
-          (p.subject || '').toLowerCase().includes(q) ||
-          (p.code || '').toLowerCase().includes(q) ||
-          (p.session || '').toLowerCase().includes(q)
-        );
-        renderTable(filtered);
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => {
+          const q = e.target.value.toLowerCase();
+          const filtered = allPapers.filter(p =>
+            (p.subject || '').toLowerCase().includes(q) ||
+            (p.code || '').toLowerCase().includes(q) ||
+            (p.session || '').toLowerCase().includes(q)
+          );
+          renderTable(filtered);
+        }, 300);
       });
 
       document.getElementById('logoutBtn').addEventListener('click', async () => {
@@ -334,7 +346,7 @@
       const div = document.createElement('div');
       div.className = 'q-edit-row';
       const rowId = 'edit_q_' + Date.now() + Math.random().toString(36).substr(2, 5);
-      
+
       let imgHtml = '';
       let placeholderStyle = 'display:flex;';
       let previewStyle = 'display:none;';
@@ -400,10 +412,10 @@
 
       const sumSecA = paper.secA.reduce((sum, q) => sum + (q.marks || 0), 0);
       const sumSecB = paper.secB.reduce((sum, q) => sum + (q.marks || 0), 0);
-      
+
       const currentTotalMarks = paper.totalMarks || 60;
-      const maxSectionMarks = Math.ceil((currentTotalMarks / 2) * (4/3));
-      
+      const maxSectionMarks = Math.ceil((currentTotalMarks / 2) * (4 / 3));
+
       if (sumSecA > maxSectionMarks) {
         showToast('❌ Error: Total marks in Section A cannot exceed ' + maxSectionMarks + ' (Currently: ' + sumSecA + ').', 'error');
         btn.disabled = false; btn.textContent = 'Save Changes';
@@ -417,7 +429,7 @@
 
       try {
         // Base64 images are now saved directly to Firestore to keep the app 100% free!
-        
+
         await window.FirebaseDB.updatePaper(paperId, paper);
         // Update local array
         const idx = allPapers.findIndex(p => p.id === paperId);
@@ -473,7 +485,7 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
           const compressedBase64 = canvas.toDataURL('image/jpeg', 0.8);
-          
+
           document.getElementById(`hidden_img_${rowId}`).value = compressedBase64;
           document.getElementById(`preview_img_${rowId}`).innerHTML = `<img src="${compressedBase64}" style="max-height:140px; border-radius:4px; border:1px solid #e2e8f0; max-width:100%; object-fit:contain;">`;
           document.getElementById(`preview_cont_${rowId}`).style.display = 'block';
@@ -520,7 +532,61 @@
       if (e.target === e.currentTarget) closeEditModal();
     });
 
+    // ── Batch JSON Import ──
+    async function handleBatchJsonImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      try {
+        const text = await file.text();
+        const papers = JSON.parse(text);
+        const list = Array.isArray(papers) ? papers : [papers];
+
+        if (!list.length) {
+          showToast('JSON file is empty.', 'error');
+          return;
+        }
+
+        const confirmImport = confirm(`Ready to upload ${list.length} paper(s) to Firestore?\n\nFile: ${file.name}`);
+        if (!confirmImport) {
+          event.target.value = '';
+          return;
+        }
+
+        let addedCount = 0;
+        for (const p of list) {
+          const docData = {
+            subject: p.subject || '',
+            code: p.code || p.courseCode || '',
+            courseCode: p.courseCode || p.code || '',
+            session: p.session || '',
+            examType: p.examType || 'Term',
+            year: p.year || '4th',
+            term: p.term || '2nd',
+            totalMarks: p.totalMarks || p.fullMarks || 60,
+            fullMarks: p.fullMarks || p.totalMarks || 60,
+            duration: p.duration || '03 Hours',
+            date: p.date || '',
+            credit: p.credit || '03',
+            secA: p.secA || [],
+            secB: p.secB || []
+          };
+          await window.FirebaseDB.addPaper(docData);
+          addedCount++;
+        }
+
+        showToast(`✅ Successfully imported ${addedCount} papers!`, 'success');
+        await loadPapers();
+      } catch (err) {
+        console.error('Import error:', err);
+        showToast('❌ Import error: ' + err.message, 'error');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
     // Expose to inline handlers
+    window.handleBatchJsonImport = handleBatchJsonImport;
     window.openEditModal = openEditModal;
     window.closeEditModal = closeEditModal;
     window.addEditRow = addEditRow;

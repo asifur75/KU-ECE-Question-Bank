@@ -202,24 +202,3 @@
     .latex-table th { text-align: left; padding: 8px 12px; background: var(--admin-bg); border-bottom: 1px solid var(--admin-border); color: var(--admin-text-muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
     .latex-table td { padding: 12px; border-bottom: 1px solid var(--admin-border); vertical-align: middle; }
     .latex-table code { font-family: 'JetBrains Mono', monospace; background: var(--admin-bg); padding: 2px 6px; border-radius: 4px; font-size: 12px; color: #334155; }
-    
-    /* OCR Dropzone (repurposed for AI Magic Dropzone) */
-    .magic-dropzone {
-      border: 2px dashed #8b5cf6; border-radius: 12px; padding: 2.5rem 1rem;
-      text-align: center; background: #f5f3ff; cursor: pointer; position: relative; transition: all 0.2s;
-    }
-    .magic-dropzone:hover { border-color: #7c3aed; background: #ede9fe; }
-    .magic-dropzone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-    
-    .ai-magic-section {
-      border: 2px solid #8b5cf6;
-      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.15);
-      background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
-    }
-    
-    .ocr-spinner {
-      width: 24px; height: 24px; border: 3px solid var(--admin-border);
-      border-top-color: var(--admin-accent); border-radius: 50%;
-      animation: ocr-spin 1s linear infinite; margin: 0 auto;
-    }
-    @keyframes ocr-spin { to { transform: rotate(360deg); } }

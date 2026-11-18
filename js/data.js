@@ -5,20 +5,30 @@
 
 window.SUBJECTS = [
   "Analog Electronics",
+  "Biomedical Engineering",
+  "Communication Theory",
+  "Computer Networks",
+  "Control Systems",
+  "Differential and Integral Calculus",
   "Digital Electronics",
-  "Signals and Systems",
   "Digital Signal Processing",
   "Electromagnetic Fields",
+  "Microprocessors and Microcontrollers",
   "Microwave Engineering",
-  "Communication Theory",
-  "Wireless Communication",
-  "Computer Networks",
+  "Mobile Communication Engineering",
+  "Signals and Systems",
   "VLSI Design",
-  "Control Systems",
-  "Microprocessors and Microcontrollers"
+  "Wireless Communication"
 ].sort();
 
+window.DEFAULT_COURSE_CODES = {
+  "Biomedical Engineering": "0714 09 ECE 4241",
+  "Differential and Integral Calculus": "0541 09 Math 1171",
+  "Mobile Communication Engineering": "ECE 4209"
+};
+
 window.SESSIONS = [
+  "2024-25",
   "2023-24",
   "2022-23",
   "2021-22",

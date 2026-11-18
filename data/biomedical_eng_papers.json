@@ -1,0 +1,642 @@
+[
+  {
+    "id": "ece4241_2023_2024",
+    "subject": "Biomedical Engineering",
+    "code": "0714 09 ECE 4241",
+    "courseCode": "0714 09 ECE 4241",
+    "credit": "03",
+    "session": "2023-2024",
+    "examType": "Term",
+    "year": "4th",
+    "term": "2nd",
+    "totalMarks": 60,
+    "fullMarks": 60,
+    "duration": "03 Hours",
+    "date": "2025-11-16",
+    "secA": [
+      {
+        "num": "1. (a)",
+        "text": "Explain cardiovascular system. What are the problems in measuring a living system? Explain briefly.",
+        "marks": 5
+      },
+      {
+        "num": "(b)",
+        "text": "Define active and passive transducers. Justify how an active transducer can be used for the measurement of blood flow based on magnetic induction principle.",
+        "marks": 5
+      },
+      {
+        "num": "2. (a)",
+        "text": "What is EEG? Justify how EEG waveforms are affected by the mental activity of a person with necessary figures.",
+        "marks": 5
+      },
+      {
+        "num": "(b)",
+        "text": "Draw bio-potential electrode equivalent circuit. How is it used for the measurement of bio-potentials? Explain briefly.",
+        "marks": 5
+      },
+      {
+        "num": "3. (a)",
+        "text": "What do you mean by first, second and third heart sounds? Graphically represent the relationship between heart sounds and the function of the cardiovascular system.",
+        "marks": 5
+      },
+      {
+        "num": "(b)",
+        "text": "What is the Einthoven Triangle? Briefly explain different bipolar limb leads configuration with necessary figures.",
+        "marks": 5
+      },
+      {
+        "num": "4. (a)",
+        "text": "Why are direct methods usually used for blood pressure measurement? Draw the typical diagram of direct blood pressure measurement method.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Explain the working principle of plethysmography.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Explain the functions of a cardiac defibrillator. A 45 $\\mu$F capacitor in a defibrillator is charged to 3500 V. The energy stored in the capacitor is set through the patient during a pulse of duration 2 ms. How much power will be delivered to the patient?",
+        "marks": 4
+      }
+    ],
+    "secB": [
+      {
+        "num": "5. (a)",
+        "text": "Define (i) Haematocrit (ii) Red Cell Count (iii) MCV (iv) MCH and (v) MCHC.",
+        "marks": 5
+      },
+      {
+        "num": "(b)",
+        "text": "Write down the basic principle of pico-scale blood cell counter and explain its operation with necessary figure.",
+        "marks": 5
+      },
+      {
+        "num": "6. (a)",
+        "text": "What is exposure? Explain briefly the mechanism of X-ray production with necessary figure.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Draw and explain a self-rectified circuit (One Pulse) for high voltage generation.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "When the minimum wavelength of a certain X-ray is 0.1 Å, calculate the frequency of the X-ray. Also, calculate the target voltage and energy required to produce that wavelength.",
+        "marks": 4
+      },
+      {
+        "num": "7. (a)",
+        "text": "Explain Doppler effect. Explain the basic operation of NMRI with necessary figure.",
+        "marks": 5
+      },
+      {
+        "num": "(b)",
+        "text": "What are the various NMR imaging methods? Describe sequential line method with necessary figure.",
+        "marks": 5
+      },
+      {
+        "num": "8. (a)",
+        "text": "What do you mean by electrotherapy and physiotherapy? Why do we need electrotherapy?",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Describe a LASER system for the treatment of cancer.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "What is an Argon-Ion Laser? Explain how it operates. Draw the block diagram of the fiber-optic gastric photo-coagulator and explain its key components.",
+        "marks": 4
+      }
+    ]
+  },
+  {
+    "id": "ece4241_2022_2023",
+    "subject": "Biomedical Engineering",
+    "code": "0714 09 ECE 4241",
+    "courseCode": "0714 09 ECE 4241",
+    "credit": "03",
+    "session": "2022-2023",
+    "examType": "Term",
+    "year": "4th",
+    "term": "2nd",
+    "totalMarks": 60,
+    "fullMarks": 60,
+    "duration": "03 Hours",
+    "date": "2024-12-17",
+    "secA": [
+      {
+        "num": "1. (a)",
+        "text": "What do you mean by biomedical instrumentation? What are the main factors to consider in the design of a medical instrumentation system? Explain briefly.",
+        "marks": 5
+      },
+      {
+        "num": "(b)",
+        "text": "What is biomedical transducer? Justify how an active transducer can act as a transducer and inverse transducer based on the piezo-electric effect.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "What is the difference between biomedical and clinical engineer?",
+        "marks": 1
+      },
+      {
+        "num": "2. (a)",
+        "text": "Define bioelectric potential. Briefly explain the polarization and depolarization mechanism of a certain type of cell.",
+        "marks": 5
+      },
+      {
+        "num": "(b)",
+        "text": "Explain the electrical action of the heart with the necessary figures.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Define electromyogram. Draw the waveform for five different EEG waves.",
+        "marks": 2
+      },
+      {
+        "num": "3. (a)",
+        "text": "In what purposes the direct method is used for blood pressure measurement? Justify why the needle electrode is superior to the surface electrode.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Define arrhythmia. Draw and explain the block diagram of an ECG recorder.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "A patient has a cardiac output of 4.5 L/min, a heart rate of 72 bpm, and a blood volume of 5 L, where the blood vessel diameter is 45 mm in the aorta. Determine the stroke volume, mean circulation time, mean blood velocity and blood flow rate.",
+        "marks": 3
+      },
+      {
+        "num": "4. (a)",
+        "text": "Define plethysmography. Which blood flow meter works on the principle of Doppler effect? Discuss the operation of such blood flow meter with the necessary figures.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Define Pacemaker. Write down the difference between internal and external pacemakers.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Define defibrillation. Draw and explain the block diagram of a pulse generator.",
+        "marks": 4
+      }
+    ],
+    "secB": [
+      {
+        "num": "5. (a)",
+        "text": "Explain (i) PCV (ii) MCV (iii) MCH (iv) MCHC with numerical examples.",
+        "marks": 4
+      },
+      {
+        "num": "(b)",
+        "text": "How blood cells are counted by the Coulter Counter? Describe with figures.",
+        "marks": 6
+      },
+      {
+        "num": "6. (a)",
+        "text": "What is the required voltage range for the production of X-rays for diagnostic purposes? How they are usually generated?",
+        "marks": 2
+      },
+      {
+        "num": "(b)",
+        "text": "List different techniques used for generating high voltage. Describe any three of them with the necessary circuits.",
+        "marks": 8
+      },
+      {
+        "num": "7. (a)",
+        "text": "What are the basic components of an NMR imaging system? Draw the sub-systems of a typical system. Also, explain the role of 'Magnet' in the system.",
+        "marks": 4
+      },
+      {
+        "num": "(b)",
+        "text": "Write down (i) biological effects and (ii) advantages of the NMR imaging system.",
+        "marks": 6
+      },
+      {
+        "num": "8. (a)",
+        "text": "What are physiotherapy and electrotherapy? Why do we need electrotherapy?",
+        "marks": 2
+      },
+      {
+        "num": "(b)",
+        "text": "“Different types of current impulses are used in electrotherapy” – what are those? Explain them with figures.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "Describe briefly the detection and classification process of GI diseases using CNN.",
+        "marks": 4
+      }
+    ]
+  },
+  {
+    "id": "ece4241_2021_2022",
+    "subject": "Biomedical Engineering",
+    "code": "0714 09 ECE 4241",
+    "courseCode": "0714 09 ECE 4241",
+    "credit": "03",
+    "session": "2021-2022",
+    "examType": "Term",
+    "year": "4th",
+    "term": "2nd",
+    "totalMarks": 60,
+    "fullMarks": 60,
+    "duration": "03 Hours",
+    "date": "2023-11-16",
+    "secA": [
+      {
+        "num": "1. (a)",
+        "text": "What do you mean by Man Instrument System? Explain Man Instrument System with necessary block diagram.",
+        "marks": 5
+      },
+      {
+        "num": "(b)",
+        "text": "Define active transducer. Justify how an active transducer can be used for the measurement of blood flow based on magnetic induction principle.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "What is the difference between in-vivo and in-vitro measurements?",
+        "marks": 1
+      },
+      {
+        "num": "2. (a)",
+        "text": "What is EEG? Justify how EEG waveforms are affected by the mental activity of a person with necessary figures.",
+        "marks": 5
+      },
+      {
+        "num": "(b)",
+        "text": "Draw biopotential electrode equivalent circuit. How is it used for the measurement of biopotentials? Explain briefly.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "Write down the name of different body surface electrodes.",
+        "marks": 1
+      },
+      {
+        "num": "3. (a)",
+        "text": "What do you mean by first, second and third heart sounds? Graphically represents the relationship between heart sounds and the function of cardiovascular system.",
+        "marks": 4
+      },
+      {
+        "num": "(b)",
+        "text": "What is the Einthoven Triangle? Briefly explain different bipolar limb leads configuration with necessary figures.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "Justify how ECG recording is used for the diagnosis of cardiac abnormalities?",
+        "marks": 2
+      },
+      {
+        "num": "4. (a)",
+        "text": "What is the principle of oscillometric blood pressure measurement method? A healthy young man has a SBP of 120 mmHg and a DBP of 85 mmHg. Calculate his pulse pressure and MAP.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "What is fibrillation? Write the differences between ac and dc defibrillation.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Explain the monophasic and dual peak discharge waveform of a dc defibrillator with necessary figures.",
+        "marks": 4
+      }
+    ],
+    "secB": [
+      {
+        "num": "5. (a)",
+        "text": "What is the most common medical imaging technique? Write the names of some other three medical imaging technologies.",
+        "marks": 2
+      },
+      {
+        "num": "(b)",
+        "text": "X-rays are produced in a specially constructed glass tube, which basically comprises of what?",
+        "marks": 2
+      },
+      {
+        "num": "(c)",
+        "text": "What voltage ranges are required for the production of x-rays for diagnostic purposes, and how they are generated? Draw the diagrams of self-rectified circuit (one pulse) and single phase full wave rectified circuit (two pulse) for high voltage generation. Also, write where the full wave rectified circuits are used?",
+        "marks": 6
+      },
+      {
+        "num": "6. (a)",
+        "text": "What is CT scan? Write the fields where the CT scan is used?",
+        "marks": 2
+      },
+      {
+        "num": "(b)",
+        "text": "What are the major parts of a CT scan machine? Write what are the data we get from the Gantry system.",
+        "marks": 2
+      },
+      {
+        "num": "(c)",
+        "text": "Describe the processing unit of a CT scan machine. Derive the final estimated value of a 2 by 2 matrix of four voxel for given vertical sum: 5, 14, diagonal sum: 1, 12, 6, horizontal sum: 10, 9.",
+        "marks": 6
+      },
+      {
+        "num": "7. (a)",
+        "text": "What are the various NMR imaging methods? Describe sequential line method with necessary figure.",
+        "marks": 4
+      },
+      {
+        "num": "(b)",
+        "text": "Distinguish between inversion recovery sequence and spin echo imaging technique.",
+        "marks": 2
+      },
+      {
+        "num": "(c)",
+        "text": "What is the primary purpose of the superconducting magnet in an NMR spectrometer? Describe the basic principles of NMR spectroscopy, including how nuclear spins are manipulated and how NMR signals are detected.",
+        "marks": 4
+      },
+      {
+        "num": "8. (a)",
+        "text": "Draw the block diagram of a basic pulse-echo system. What is the function of the transmitter unit used in the system, and explain its operation with appropriate circuit diagram.",
+        "marks": 5
+      },
+      {
+        "num": "(b)",
+        "text": "What type of scanning mode is used in echocardiogram? Describe that mode shortly.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Describe a laser system for the treatment of cancer.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "ece4241_2020_2021",
+    "subject": "Biomedical Engineering",
+    "code": "0714 09 ECE 4241",
+    "courseCode": "0714 09 ECE 4241",
+    "credit": "03",
+    "session": "2020-2021",
+    "examType": "Term",
+    "year": "4th",
+    "term": "2nd",
+    "totalMarks": 60,
+    "fullMarks": 60,
+    "duration": "03 Hours",
+    "date": "2022-11-24",
+    "secA": [
+      {
+        "num": "1. (a)",
+        "text": "What do you mean by biomedical instrumentation? What are the problems in measuring a living system? Explain briefly.",
+        "marks": 4
+      },
+      {
+        "num": "(b)",
+        "text": "Define electrocardiogram. Discuss the electrical action of the heart with necessary figure.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "In what purposes direct method are used for blood pressure measurement? Draw the typical diagram of direct blood pressure measurement technique.",
+        "marks": 2
+      },
+      {
+        "num": "2. (a)",
+        "text": "What is biomedical transducer? Justify how an active transducer can act as a transducer and inverse transducer based on piezo-electric effect.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Define bioelectric potential. Explain the polarization and depolarization mechanism of a certain type of cell.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "What is plethysmography? Which blood flow meter works on the magnetic induction principle? Discuss the working mechanism of such blood flow meter with necessary figure.",
+        "marks": 3
+      },
+      {
+        "num": "3. (a)",
+        "text": "What is the difference among micro, skin surface and needle electrodes? Explain the principle of any surface electrode and justify why needle electrode is superior than the surface electrode.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "What do you mean by first, second and third degree heart block? Briefly explain the variation of blood pressure during the heart pumping cycle as a function of time with necessary figure.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "A patient has a cardiac output of 4.5 L/min, a heart rate of 72 bpm, and a blood volume of 5 L, where the blood vessel diameter is 45 mm in the aorta. Determine stroke volume, mean circulation time, mean blood velocity and blood flow rate.",
+        "marks": 3
+      },
+      {
+        "num": "4. (a)",
+        "text": "Write the differences between the internal and the external pacemakers?",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "What are the different types of pacing modes? Why fixed rate mode is called competitive, and R-wave inhibited mode is called non-competitive and demand?",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "A certain cardiac defibrillator consists of a capacitor charged up to $1.0 \\times 10^4\\text{ V}$ with a total stored energy of 450 J. Calculate the charge on the capacitor in this defibrillator. If the internal resistance of the defibrillator is small, and the resistance across the skin of the patient's chest is $1.0\\text{ k}\\Omega$, how long will it take the defibrillator to discharge 90% of its stored charge into the patient's chest?",
+        "marks": 4
+      }
+    ],
+    "secB": [
+      {
+        "num": "5. (a)",
+        "text": "Explain the principle of Automatic Optical Method of cell counting using necessary block diagram.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Briefly describe the errors generally encountered in the electronic cell counting techniques.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Mathematically express Mean Platelet Volume (MPV), Plateletcrit (PCT), Red Cell Distribution Width (RDW), and Platelet Distribution Width (PDW).\nIf the diluting factor is 70,000 and 550 appears on the display; L being 60, and V equal to $0.478\\text{ cm}^3$, then determine the number of particles per unit volume?",
+        "marks": 4
+      },
+      {
+        "num": "6. (a)",
+        "text": "What is 'Gross Shock'? Write down the phenomena that may occur during 'Gross Shock'.",
+        "marks": 2
+      },
+      {
+        "num": "(b)",
+        "text": "What are the types of leakage current? Analyze the importance of proper grounding in medical equipment with proper circuits.",
+        "marks": 6
+      },
+      {
+        "num": "(c)",
+        "text": "Draw a block diagram of a leakage current measuring circuit.",
+        "marks": 2
+      },
+      {
+        "num": "7. (a)",
+        "text": "Schematically show the 'basic set-up for a diagnostic radiology image formation processes'. An x-ray tube is operated at 80 kV. Find the minimum wavelength limit of the x-ray emitted.",
+        "marks": 4
+      },
+      {
+        "num": "(b)",
+        "text": "Draw and explain a self-rectified circuit (One Pulse) for high voltage generation.",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "What is exposure? Explain briefly the mechanism of X-ray production with necessary diagram.",
+        "marks": 3
+      },
+      {
+        "num": "8. (a)",
+        "text": "What are the types of lasers? Show schematically the quantification of laser energy.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Describe pulse ruby laser with its schematic diagram. What is its major application?",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "Discuss the differences between Nd-YAG lasers and CO2 lasers. Why active medium is needed for laser action?",
+        "marks": 3
+      }
+    ]
+  },
+  {
+    "id": "ece4241_2019_2020",
+    "subject": "Biomedical Engineering",
+    "code": "0714 09 ECE 4241",
+    "courseCode": "0714 09 ECE 4241",
+    "credit": "03",
+    "session": "2019-2020",
+    "examType": "Term",
+    "year": "4th",
+    "term": "2nd",
+    "totalMarks": 60,
+    "fullMarks": 60,
+    "duration": "03 Hours",
+    "date": "2021-12-30",
+    "secA": [
+      {
+        "num": "1. (a)",
+        "text": "Discuss the design consideration for the medical instrumentation system.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Explain the Man Instrument System with the necessary block diagram.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "Discuss body surface electrode, reference electrode, pH electrode?",
+        "marks": 3
+      },
+      {
+        "num": "2. (a)",
+        "text": "Define transducer. Briefly discuss the active and passive transducer with examples and figures.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "What is a thermistor? What are the advantages of thermistors?",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "Briefly discuss the blood pressure measurement system.",
+        "marks": 3
+      },
+      {
+        "num": "3. (a)",
+        "text": "What is MAP? If a person's systolic and diastolic pressure is 90 mm of Hg and 60 mm of Hg, respectively, then calculate his MAP.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Show that the artery motion Doppler frequency is 135 Hz.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "Draw a typical ECG waveform and how the action potential of the heart is related to ECG? Explain briefly.",
+        "marks": 3
+      },
+      {
+        "num": "4. (a)",
+        "text": "Briefly explain electroencephalography and electromyography. Also, explain how different types of artifacts affect the EEG and EMG signals.",
+        "marks": 6
+      },
+      {
+        "num": "(b)",
+        "text": "Define blood flow and stroke volume. Discuss the working principle of blood flow in the blood vessel.",
+        "marks": 4
+      }
+    ],
+    "secB": [
+      {
+        "num": "5. (a)",
+        "text": "Explain the coulter counter method with its principle of operation and block diagrams.",
+        "marks": 5
+      },
+      {
+        "num": "(b)",
+        "text": "Define (i) Haematocrit (ii) Red Cell Count (iii) MCV (iv) MCH (v) MCHC.",
+        "marks": 5
+      },
+      {
+        "num": "6. (a)",
+        "text": "Draw the block diagram of an X-ray machine. Explain RC Timing Circuits for Timing Control of the X-ray machine.",
+        "marks": 6
+      },
+      {
+        "num": "(b)",
+        "text": "When the minimum X-ray wavelength of a certain X-ray is 0.1 Å, calculate the frequency of the X-ray. Also, calculate the target voltage and energy required to produce that wavelength.",
+        "marks": 4
+      },
+      {
+        "num": "7. (a)",
+        "text": "Describe working processes of data acquisition system in a CT scanner.",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Show schematically the positions of rotation X-ray source, detector and patient of a modern (Spiral) CT?",
+        "marks": 3
+      },
+      {
+        "num": "(c)",
+        "text": "Briefly explain how different tissue is detected using attenuation coefficient and CT values.",
+        "marks": 4
+      },
+      {
+        "num": "8. (a)",
+        "text": "Why active medium is needed for laser action?",
+        "marks": 3
+      },
+      {
+        "num": "(b)",
+        "text": "Describe a LASER system for the treatment of cancer.",
+        "marks": 4
+      },
+      {
+        "num": "(c)",
+        "text": "What is renal failure? In acute renal failure, which changes are happened in body fluid and related metallic substances?",
+        "marks": 3
+      }
+    ]
+  }
+]
