@@ -224,9 +224,22 @@
       });
     });
 
+    // ── Sorting Helper ──
+    function sortPapers(papers) {
+      return [...papers].sort((a, b) => {
+        const subA = (a.subject || '').trim().toLowerCase();
+        const subB = (b.subject || '').trim().toLowerCase();
+        const subComp = subA.localeCompare(subB);
+        if (subComp !== 0) return subComp;
+        const sessA = (a.session || '').trim();
+        const sessB = (b.session || '').trim();
+        return sessB.localeCompare(sessA);
+      });
+    }
+
     // ── Load Papers ──
     async function loadPapers() {
-      allPapers = await window.FirebaseDB.getAllPapers();
+      allPapers = sortPapers(await window.FirebaseDB.getAllPapers());
 
       const list = document.getElementById('editSubjectList');
       if (list) {
@@ -298,7 +311,7 @@
             (p.code || '').toLowerCase().includes(q) ||
             (p.session || '').toLowerCase().includes(q)
           );
-          renderTable(filtered);
+          renderTable(sortPapers(filtered));
         }, 300);
       });
 

@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
 
-    State.allPapers = await window.FirebaseDB.getAllPapers();
+    State.allPapers = sortPapers(await window.FirebaseDB.getAllPapers());
   } catch (err) {
     console.error('Error loading from Firestore:', err);
     fallbackToStaticData();
@@ -255,6 +255,20 @@ function buildCardHTML(paper, index) {
   </article>`;
 }
 
+// ─── Sorting Helper ──────────────────────────────────────────
+function sortPapers(papers) {
+  return [...papers].sort((a, b) => {
+    const subA = (a.subject || '').trim().toLowerCase();
+    const subB = (b.subject || '').trim().toLowerCase();
+    const subComp = subA.localeCompare(subB);
+    if (subComp !== 0) return subComp;
+    // Newest session first (e.g. "2024-2025" before "2023-2024")
+    const sessA = (a.session || '').trim();
+    const sessB = (b.session || '').trim();
+    return sessB.localeCompare(sessA);
+  });
+}
+
 // ─── Filter Logic ─────────────────────────────────────────────
 function applyFilters() {
   let result = [...State.allPapers];
@@ -279,7 +293,7 @@ function applyFilters() {
     result = result.filter(p => p.examType === criteria.examType);
   }
 
-  State.filteredPapers = result;
+  State.filteredPapers = sortPapers(result);
   renderPapers();
   pushFiltersToURL();
 }
