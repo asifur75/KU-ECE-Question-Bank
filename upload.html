@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -47,8 +47,6 @@
       </div>
       <!-- Nav -->
       <div style="display:flex; align-items:center; gap:8px;">
-        <div class="user-avatar" id="uploadUserAvatar" title="Admin">A</div>
-        <span class="user-name" id="uploadUserName">admin</span>
         <a href="admin.html" class="btn btn-ghost btn-sm">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
           Admin
@@ -391,16 +389,6 @@
         opt.value = s;
         dl.appendChild(opt);
       });
-    }
-    // Show admin name
-    if (window.FirebaseAuth) {
-      const user = window.FirebaseAuth.currentUser();
-      if (user) {
-        const nameEl = document.getElementById('uploadUserName');
-        if (nameEl) nameEl.textContent = user.email;
-        const avatarEl = document.getElementById('uploadUserAvatar');
-        if (avatarEl) avatarEl.textContent = user.email.charAt(0).toUpperCase();
-      }
     }
   });
 </script>
