@@ -641,7 +641,7 @@ function openPrintWindow(paper, section) {
     .header { margin-bottom: 20px; }
     .line { margin: 5px 0; }
     .hr-line { border-top: 1.5px solid #000; margin: 15px 0; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px auto; }
     th, td { border: 1px solid #000 !important; padding: 6px; text-align: center; font-size: 13px; color:#000 !important; }
     .q-container { display: flex; margin-bottom: 15px; page-break-inside: avoid; }
     .q-num-col { display: flex; width: 65px; flex-shrink: 0; font-weight: bold; color:#000 !important; }
@@ -651,7 +651,8 @@ function openPrintWindow(paper, section) {
     .q-marks { font-weight: bold; margin-left: 10px; color:#000 !important; white-space:nowrap; }
     .q-fig { text-align: center; margin-top: 8px; }
     .q-fig img { max-width: 55%; height: auto; max-height: 160px; display: block; margin: 0 auto; }
-    .q-fig-caption { font-size: 12px; font-style: italic; margin-top: 4px; color:#000 !important; }
+    .q-content svg, .q-content figure { display: block; margin: 10px auto; text-align: center; }
+    .q-fig-caption, .q-content figcaption, .q-table-caption { text-align: center; font-size: 12px; font-style: italic; margin-top: 4px; color:#000 !important; }
     .sec-title { text-align: center; font-weight: bold; font-size: 15px; margin-top: 25px; margin-bottom: 5px; color:#000 !important; }
     .sec-desc { text-align: center; font-style: italic; font-size: 13px; margin-bottom: 15px; color:#000 !important; }
     mjx-container{color:#000 !important;}

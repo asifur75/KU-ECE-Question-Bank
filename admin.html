@@ -567,6 +567,7 @@
         }
 
         let addedCount = 0;
+        let updatedCount = 0;
         for (const p of list) {
           const docData = {
             subject: p.subject || '',
@@ -584,11 +585,24 @@
             secA: p.secA || [],
             secB: p.secB || []
           };
-          await window.FirebaseDB.addPaper(docData);
-          addedCount++;
+
+          const existing = allPapers.find(ep =>
+            (ep.courseCode || ep.code || '').trim().toLowerCase() === (docData.courseCode || '').trim().toLowerCase() &&
+            (ep.subject || '').trim().toLowerCase() === (docData.subject || '').trim().toLowerCase() &&
+            (ep.session || '').trim() === (docData.session || '').trim() &&
+            (ep.examType || 'Term').trim().toLowerCase() === (docData.examType || 'Term').trim().toLowerCase()
+          );
+
+          if (existing) {
+            await window.FirebaseDB.updatePaper(existing.id, docData);
+            updatedCount++;
+          } else {
+            await window.FirebaseDB.addPaper(docData);
+            addedCount++;
+          }
         }
 
-        showToast(`✅ Successfully imported ${addedCount} papers!`, 'success');
+        showToast(`✅ Imported: ${addedCount} added, ${updatedCount} updated!`, 'success');
         await loadPapers();
       } catch (err) {
         console.error('Import error:', err);
