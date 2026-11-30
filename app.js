@@ -597,7 +597,7 @@ function openPrintWindow(paper, section) {
         <div class="q-sub-num">${escHtml(subNum)}</div>
       </div>
       <div class="q-content">
-        <div>${(q.text || '').replace(/<(?!\/?(?:table|thead|tbody|tr|th|td|div|svg|rect|line|polygon|circle|text|sup|sub|br|b|i|u|p|span|img|figure|figcaption)\b)/gi, '&lt;').replace(/\\n|\n/g, '<br/>')}</div>
+        <div>${renderQText(q.text || '')}</div>
         ${tableHtml}
         ${q.image ? `<div class="q-fig"><img src="${q.image}" /></div>` : ''}
       </div>
@@ -761,6 +761,25 @@ function escHtml(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+// Renders question text safely: escapes ALL < > first, then restores known safe HTML tags,
+// then converts newlines to <br>. This prevents math/code expressions like a<b && a>c
+// or x<p && y>0 from being parsed as HTML tags while still allowing intentional HTML (tables, SVGs, sup, etc.)
+function renderQText(raw) {
+  if (!raw) return '';
+  // 1. Escape ALL < and > so code/math like a<b && a>c is NEVER parsed as HTML
+  let s = String(raw)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  // 2. Restore ONLY real HTML tags (tag alone, closing tag, or tag with valid key="value" attributes)
+  s = s.replace(
+    /&lt;(\/?(?:table|thead|tbody|tr|th|td|svg|g|rect|line|polyline|polygon|circle|ellipse|path|text|tspan|defs|div|span|img|sup|sub|br|p|strong|em|u|figure|figcaption|style|ul|ol|li|blockquote)(?:\s+[a-zA-Z_:][\w:.-]*(?:=(?:"[^"]*"|'[^']*'))?)*\s*\/?)&gt;/gi,
+    '<$1>'
+  );
+  // 3. Newlines -> <br/>
+  return s.replace(/\\n|\n/g, '<br/>');
 }
 
 function truncate(str, len) {
