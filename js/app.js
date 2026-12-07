@@ -35,8 +35,6 @@ const DOM = {
   clearBtn: () => document.getElementById('clearFiltersBtn'),
   totalPapers: () => document.getElementById('statTotalPapers'),
   totalSubjects: () => document.getElementById('statTotalSubjects'),
-  totalSessions: () => document.getElementById('statTotalSessions'),
-  totalQs: () => document.getElementById('statTotalQs'),
   navUploadBtn: () => document.getElementById('navUploadBtn'),
   navLoginBtn: () => document.getElementById('navLoginBtn'),
   navLogoutBtn: () => document.getElementById('navLogoutBtn'),
@@ -133,10 +131,8 @@ function populateFilters() {
 function updateStats() {
   const totalPapers = State.allPapers.length;
   const subjects = new Set(State.allPapers.map(p => p.subject).filter(Boolean)).size;
-  const sessions = new Set(State.allPapers.map(p => p.session).filter(Boolean)).size;
-  const questions = State.allPapers.reduce((sum, p) => sum + (p.secA?.length || 0) + (p.secB?.length || 0), 0);
 
-  const s = { totalPapers, subjects, sessions, questions };
+  const s = { totalPapers, subjects };
 
   const animate = (el, val) => {
     if (!el) return;
@@ -150,8 +146,6 @@ function updateStats() {
   };
   animate(DOM.totalPapers(), s.totalPapers);
   animate(DOM.totalSubjects(), s.subjects);
-  animate(DOM.totalSessions(), s.sessions);
-  animate(DOM.totalQs(), s.questions);
 }
 
 // ─── Render papers grid ───────────────────────────────────────
@@ -183,7 +177,7 @@ function renderPapers() {
 
 // ─── Build card HTML ──────────────────────────────────────────
 function buildCardHTML(paper, index) {
-  const examBadgeClass = paper.examType === 'CT' ? 'midterm' : paper.examType === 'Term' ? '' : 'sessional';
+  const examBadgeClass = paper.examType === 'Term' ? '' : 'sessional';
   // Show only the "main" question openers (num starts with a digit: "1. (a)", "2. (a)", …)
   const mainQsA = (paper.secA || []).filter(q => /^\d/.test(q.num));
   const previewA = mainQsA.slice(0, 4);
@@ -208,16 +202,7 @@ function buildCardHTML(paper, index) {
     </li>`).join('');
 
   // Determine download button layout based on exam type
-  const downloadButtons = paper.examType === 'CT'
-    ? `<button class="btn btn-sm btn-download-a ripple" onclick="downloadCT('${paper.id}')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download CT Paper
-      </button>
-      <button class="btn btn-sm btn-view-full ripple" onclick="openModal('${paper.id}')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-        View Full
-      </button>`
-    : `<button class="btn btn-sm btn-download-a ripple" onclick="downloadSection('${paper.id}','A')">
+  const downloadButtons = `<button class="btn btn-sm btn-download-a ripple" onclick="downloadSection('${paper.id}','A')">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Sec A
       </button>
@@ -238,8 +223,8 @@ function buildCardHTML(paper, index) {
   <article class="paper-card" style="animation-delay:${index * 60}ms" data-id="${paper.id}">
     <div class="card-header">
       <div class="card-meta-row">
-        <span class="badge badge-exam ${examBadgeClass}">${escHtml(paper.examType)}</span>
-        ${(paper.code || paper.courseCode) ? `<span class="badge badge-code">${escHtml(paper.code || paper.courseCode)}</span>` : ''}
+        
+        ${paper.code ? `<span class="badge badge-code">${escHtml(paper.code)}</span>` : ''}
         <span class="badge badge-subject">${escHtml(paper.subject)}</span>
       </div>
       <div class="card-meta-row" style="margin-bottom:0; gap:6px; margin-top:4px;">
@@ -279,7 +264,6 @@ function applyFilters() {
     result = result.filter(p =>
       (p.subject || '').toLowerCase().includes(q) ||
       (p.session || '').toLowerCase().includes(q) ||
-      (p.courseCode || '').toLowerCase().includes(q) ||
       (p.code || '').toLowerCase().includes(q)
     );
   }
@@ -359,7 +343,7 @@ function bindEvents() {
 
   // Auth nav buttons
   const uploadBtn = DOM.navUploadBtn();
-  if (uploadBtn) uploadBtn.addEventListener('click', () => { window.location.href = 'upload.html'; });
+  if (uploadBtn) uploadBtn.addEventListener('click', () => { window.location.href = 'admin.html'; });
 
   const loginBtn = DOM.navLoginBtn();
   if (loginBtn) loginBtn.addEventListener('click', () => { window.location.href = 'login.html'; });
@@ -448,7 +432,7 @@ function openModal(paperId) {
     <div class="q-full-item">
       <span class="q-full-num">${escHtml(q.num)}</span>
       <div style="flex: 1;">
-        <span>${escHtml(q.text).replace(/\\n|\n/g, '<br/>')}</span>
+        <span>${renderQText(q.text)}</span>
         ${q.table ? `
         <table style="margin-top: 10px; width: 100%; border-collapse: collapse; text-align: center; border: 1px solid var(--border-mid); font-size: 13px;">
           <thead>
@@ -458,15 +442,15 @@ function openModal(paperId) {
             ${q.table.rows.map(r => `<tr>${r.map(c => `<td style="border: 1px solid var(--border-mid); padding: 6px;">${escHtml(c)}</td>`).join('')}</tr>`).join('')}
           </tbody>
         </table>` : ''}
-        ${q.image ? `<div style="text-align: center; margin-top: 10px;"><img src="${q.image}" style="max-width: 100%; height: auto; max-height: 250px;"></div>` : ''}
+        ${q.image ? `<div style="text-align: center; margin-top: 10px;"><img src="${q.image}" style="width: auto; max-width: 100%; height: auto; max-height: 250px; object-fit: contain;"></div>` : ''}
       </div>
       ${q.marks ? `<span class="q-full-marks" style="margin-left: 10px;">${String(q.marks).padStart(2, '0')}</span>` : ''}
     </div>`;
 
   const secAHTML = (paper.secA || []).map(renderQ).join('');
-  const secBHTML = (paper.secB || []).map(renderQ).join('');
+  const secBHTML = normalizeSecB(paper.secB || []).map(renderQ).join('');
 
-  const examBadgeClass = paper.examType === 'CT' ? 'midterm' : '';
+  const examBadgeClass = '';
 
   const overlay = document.createElement('div');
   overlay.className = 'modal-overlay';
@@ -476,8 +460,8 @@ function openModal(paperId) {
       <div class="modal-header">
         <div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px;">
-            <span class="badge badge-exam ${examBadgeClass}">${escHtml(paper.examType)}</span>
-            ${(paper.code || paper.courseCode) ? `<span class="badge badge-code">${escHtml(paper.code || paper.courseCode)}</span>` : ''}
+            
+            ${paper.code ? `<span class="badge badge-code">${escHtml(paper.code)}</span>` : ''}
           </div>
           <h2 class="modal-title" id="modalTitle">${escHtml(paper.subject)}</h2>
           <p class="modal-subtitle">${paper.year ? escHtml(paper.year) + ' Year' : ''}${paper.term ? ', ' + escHtml(paper.term) + ' Term' : ''} &nbsp;•&nbsp; Session: ${escHtml(paper.session)}${(paper.totalMarks || paper.fullMarks) ? ' &nbsp;•&nbsp; ' + (paper.totalMarks || paper.fullMarks) + ' Marks' : ''}${paper.duration ? ' &nbsp;•&nbsp; ' + escHtml(paper.duration) : ''}</p>
@@ -550,18 +534,12 @@ function downloadSection(paperId, section) {
   openPrintWindow(paper, section);
 }
 
-function downloadCT(paperId) {
-  const paper = State.allPapers.find(p => p.id === paperId);
-  if (!paper) return;
-  openPrintWindow(paper, 'CT');
-}
-
 
 /**
  * Open a printable browser window with Authentic Academic Exam Format.
  * - @page margin:0 suppresses the browser's auto timestamp & title headers/footers.
  * - Body left/right margins provide consistent side gutters on every page.
- * - Section B always starts on a fresh page via page-break-before:always.
+ * - Section B flows directly after Section A without forcing a page break.
  */
 function openPrintWindow(paper, section) {
   const renderPrintQ = (q) => {
@@ -597,7 +575,7 @@ function openPrintWindow(paper, section) {
         <div class="q-sub-num">${escHtml(subNum)}</div>
       </div>
       <div class="q-content">
-        <div>${(q.text || '').replace(/\\n|\n/g, '<br/>')}</div>
+        <div>${renderQText(q.text || '')}</div>
         ${tableHtml}
         ${q.image ? `<div class="q-fig"><img src="${q.image}" /></div>` : ''}
       </div>
@@ -605,22 +583,21 @@ function openPrintWindow(paper, section) {
     </div>`;
   };
 
-  let filenameTitle = `${(paper.code || paper.courseCode) ? (paper.code || paper.courseCode) + ' ' : ''}${paper.subject} (${paper.session || ''})`;
+  let filenameTitle = `${paper.code ? paper.code + ' ' : ''}${paper.subject} (${paper.session || ''})`;
   if (section === 'A') filenameTitle += ' - Sec A';
   else if (section === 'B') filenameTitle += ' - Sec B';
-  else if (section === 'CT') filenameTitle += ' - CT';
 
-  const secAHtml = (section === 'A' || section === 'Full' || section === 'CT') && (paper.secA || []).length ? `
+  const secAHtml = (section === 'A' || section === 'Full') && (paper.secA || []).length ? `
     <div class="sec-title">Section A</div>
     <div class="sec-desc">There are Four questions in this section. Answer any Three questions.</div>
     ${(paper.secA || []).map(q => renderPrintQ(q)).join('')}
   ` : '';
 
-  const secBHtml = (paper.secB || []).length && (section === 'Full' || section === 'CT' || section === 'B') ? `
-    <div style="${(section === 'Full' || section === 'CT') && (paper.secA || []).length ? 'page-break-before: always; break-before: page;' : ''}">
+  const secBHtml = (paper.secB || []).length && (section === 'Full' || section === 'B') ? `
+    <div>
       <div class="sec-title">Section B</div>
       <div class="sec-desc">There are Four questions in this section. Answer any Three questions.</div>
-      ${(paper.secB || []).map(q => renderPrintQ(q)).join('')}
+      ${normalizeSecB(paper.secB || []).map(q => renderPrintQ(q)).join('')}
     </div>
   ` : '';
 
@@ -638,7 +615,7 @@ function openPrintWindow(paper, section) {
     .text-right { text-align: right; }
     .fw-bold { font-weight: bold; }
     .italic { font-style: italic; }
-    .header { margin-bottom: 20px; }
+    .header { margin-bottom: 10px; }
     .line { margin: 5px 0; }
     .hr-line { border-top: 1.5px solid #000; margin: 15px 0; }
     table { width: 100%; border-collapse: collapse; margin: 10px auto; }
@@ -650,11 +627,11 @@ function openPrintWindow(paper, section) {
     .q-content { flex: 1; color:#000 !important; text-align: left; }
     .q-marks { font-weight: bold; margin-left: 10px; color:#000 !important; white-space:nowrap; }
     .q-fig { text-align: center; margin-top: 8px; }
-    .q-fig img { max-width: 55%; height: auto; max-height: 160px; display: block; margin: 0 auto; }
+    .q-fig img { width: auto; max-width: 95%; height: auto; max-height: 250px; object-fit: contain; display: block; margin: 0 auto; }
     .q-content svg, .q-content figure { display: block; margin: 10px auto; text-align: center; }
     .q-fig-caption, .q-content figcaption, .q-table-caption { text-align: center; font-size: 12px; font-style: italic; margin-top: 4px; color:#000 !important; }
-    .sec-title { text-align: center; font-weight: bold; font-size: 15px; margin-top: 25px; margin-bottom: 5px; color:#000 !important; }
-    .sec-desc { text-align: center; font-style: italic; font-size: 13px; margin-bottom: 15px; color:#000 !important; }
+    .sec-title { text-align: center; font-weight: bold; font-size: 15px; margin-top: 25px; margin-bottom: 5px; color:#000 !important; page-break-after: avoid; break-after: avoid; }
+    .sec-desc { text-align: center; font-style: italic; font-size: 13px; margin-bottom: 15px; color:#000 !important; page-break-after: avoid; break-after: avoid; }
     mjx-container{color:#000 !important;}
   </style>
   <script>
@@ -680,15 +657,21 @@ function openPrintWindow(paper, section) {
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async><\/script>
 </head>
 <body>
-  <div class="text-right" style="margin-bottom: 10px;">Date: ${escHtml(formatDateDMY(paper.date || ''))}</div>
+  <div class="text-right" style="margin-bottom: 6px;">
+    <div>Date: ${escHtml(formatDateDMY(paper.date || ''))}</div>
+    <div>Time: 10:00 - 1:00</div>
+  </div>
 
   <div class="header text-center fw-bold">
-    <div class="line">${escHtml(paper.year || '4th')} Year, ${escHtml(paper.term || '1st')} Term Examination; Session: ${escHtml(paper.session)}</div>
+    <div style="margin-bottom: 6px;">
+      <svg width="42" height="57" viewBox="0 0 90 122" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;">
+        <image href="data:image/png;base64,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" width="90" height="122" />
+      </svg>
+    </div>
     <div class="line">Electronics and Communication Engineering Discipline</div>
-    <div class="line">Khulna University, Khulna</div>
-    <div class="line" style="margin-top: 8px;">Course No: <span style="font-weight: normal;">${escHtml(paper.code || paper.courseCode || '')}</span></div>
+    <div class="line">${escHtml(paper.year || '4th')} Year, ${escHtml(paper.term || '1st')} Term Examination, Session: ${escHtml(paper.session)}</div>
+    <div class="line" style="margin-top: 8px;">Course No: <span style="font-weight: normal;">${escHtml(paper.code || '')}</span></div>
     <div class="line">Course Title: <span style="font-weight: normal;">${escHtml(paper.subject || '')}</span></div>
-    <div class="line">Course Credit: <span style="font-weight: normal;">${escHtml(paper.credit || '03')}</span></div>
   </div>
   <div style="display: flex; justify-content: space-between;" class="fw-bold">
     <div>Full Marks: ${paper.totalMarks || paper.fullMarks || 60}</div>
@@ -763,6 +746,39 @@ function escHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+// Renders question text safely: escapes ALL < > first, then restores known safe HTML tags,
+// then converts newlines to <br>. This prevents math/code expressions like a<b && a>c
+// or x<p && y>0 from being parsed as HTML tags while still allowing intentional HTML (tables, SVGs, sup, etc.)
+function renderQText(raw) {
+  if (!raw) return '';
+  // 1. Escape ALL < and > so code/math like a<b && a>c is NEVER parsed as HTML
+  let s = String(raw)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  // 2. Restore ONLY real HTML tags (tag alone, closing tag, or tag with valid key="value" attributes)
+  s = s.replace(
+    /&lt;(\/?(?:table|thead|tbody|tr|th|td|svg|g|rect|line|polyline|polygon|circle|ellipse|path|text|tspan|defs|div|span|img|sup|sub|br|p|strong|em|u|figure|figcaption|style|ul|ol|li|blockquote)(?:\s+[a-zA-Z_:][\w:.-]*(?:=(?:"[^"]*"|'[^']*'))?)*\s*\/?)&gt;/gi,
+    '<$1>'
+  );
+  // 3. Newlines -> <br/>
+  return s.replace(/\\n|\n/g, '<br/>');
+}
+
+function normalizeSecB(secB) {
+  if (!Array.isArray(secB) || !secB.length) return secB;
+  const firstNum = secB.map(q => String(q.num || '').trim()).find(n => /^\d/.test(n));
+  if (!firstNum || !/^[1-4](?:\D|$)/.test(firstNum)) return secB;
+  return secB.map(q => {
+    const n = String(q.num || '').trim();
+    const m = n.match(/^([1-4])(\D.*)$|^([1-4])$/);
+    if (!m) return q;
+    const digit = Number(m[1] || m[3]);
+    const rest = m[2] || '';
+    return { ...q, num: `${digit + 4}${rest}` };
+  });
+}
+
 function truncate(str, len) {
   if (!str) return '';
   return str.length > len ? str.slice(0, len) + '…' : str;
@@ -772,5 +788,4 @@ function truncate(str, len) {
 window.openModal = openModal;
 window.closeModal = closeModal;
 window.downloadSection = downloadSection;
-window.downloadCT = downloadCT;
 window.showToast = showToast;

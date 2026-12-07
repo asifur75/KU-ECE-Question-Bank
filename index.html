@@ -142,7 +142,7 @@
         <!-- Nav buttons -->
         <nav class="header-nav" aria-label="Site navigation">
           <!-- Login (shown when logged out) -->
-          <button class="btn btn-secondary btn-sm" id="navLoginBtn" aria-label="Admin login">
+          <button class="btn btn-secondary btn-sm" id="navLoginBtn" style="display:none !important;" aria-label="Admin login">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
               <polyline points="10 17 15 12 10 7" />
@@ -150,13 +150,15 @@
             </svg>
             Admin Login
           </button>
-          <!-- Upload (shown when logged in) -->
-          <button class="btn btn-primary btn-sm" id="navUploadBtn" style="display:none;" aria-label="Upload question">
+          <!-- Admin Panel (shown when logged in) -->
+          <button class="btn btn-primary btn-sm" id="navUploadBtn" style="display:none !important;" aria-label="Admin panel">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="12" y1="5" x2="12" y2="19" />
-              <line x1="5" y1="12" x2="19" y2="12" />
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
             </svg>
-            Upload Paper
+            Admin Panel
           </button>
           <!-- Logout (shown when logged in) -->
           <button class="btn btn-ghost btn-sm" id="navLogoutBtn" style="display:none;" aria-label="Logout">
@@ -179,14 +181,6 @@
         <div class="stat-item">
           <div class="stat-value" id="statTotalSubjects">0</div>
           <div class="stat-label">Subjects</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value" id="statTotalSessions">0</div>
-          <div class="stat-label">Sessions</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value" id="statTotalQs">0</div>
-          <div class="stat-label">Questions</div>
         </div>
       </div>
     </header>
@@ -236,16 +230,6 @@
 
         <!-- Row 2: Exam type chips + results count -->
         <div class="filter-meta">
-          <!-- Exam type chips: Term and CT only -->
-          <div class="type-chips" role="group" aria-label="Filter by exam type">
-            <button class="type-chip ripple" data-type="Term" id="chipTerm" aria-pressed="false">
-              <span class="type-chip-dot"></span> Term
-            </button>
-            <button class="type-chip ripple" data-type="CT" id="chipCT" aria-pressed="false">
-              <span class="type-chip-dot" style="background:var(--amber-400);"></span> Class Test (CT)
-            </button>
-          </div>
-
           <!-- Results count -->
           <div class="results-count" id="resultsCount" aria-live="polite">
             Showing all <strong>0</strong> papers
@@ -277,7 +261,7 @@
 
           <div>
             <div class="footer-org">Khulna University</div>
-            <div class="footer-dept">Department of Electronics &amp; Communication Engineering</div>
+            <div class="footer-dept">Electronics &amp; Communication Engineering Discipline</div>
           </div>
         </div>
         <nav class="footer-links" aria-label="Footer navigation">

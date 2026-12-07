@@ -37,13 +37,6 @@
       </svg>
       Import JSON
     </button>
-    <a href="upload.html" class="topbar-btn primary">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <line x1="12" y1="5" x2="12" y2="19" />
-        <line x1="5" y1="12" x2="19" y2="12" />
-      </svg>
-      Add Paper
-    </a>
     <a href="index.html" class="topbar-btn">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
@@ -570,9 +563,9 @@
         let updatedCount = 0;
         for (const p of list) {
           const docData = {
+            id: p.id || '',
             subject: p.subject || '',
-            code: p.code || p.courseCode || '',
-            courseCode: p.courseCode || p.code || '',
+            code: p.code || '',
             session: p.session || '',
             examType: p.examType || 'Term',
             year: p.year || '4th',
@@ -587,7 +580,7 @@
           };
 
           const existing = allPapers.find(ep =>
-            (ep.courseCode || ep.code || '').trim().toLowerCase() === (docData.courseCode || '').trim().toLowerCase() &&
+            (ep.code || '').trim().toLowerCase() === (docData.code || '').trim().toLowerCase() &&
             (ep.subject || '').trim().toLowerCase() === (docData.subject || '').trim().toLowerCase() &&
             (ep.session || '').trim() === (docData.session || '').trim() &&
             (ep.examType || 'Term').trim().toLowerCase() === (docData.examType || 'Term').trim().toLowerCase()

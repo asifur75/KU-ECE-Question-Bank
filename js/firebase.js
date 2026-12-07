@@ -4,7 +4,7 @@
  */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+import { getFirestore, collection, getDocs, addDoc, setDoc, updateDoc, deleteDoc, doc, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-storage.js";
 
@@ -32,19 +32,33 @@ async function getAllPapers() {
   return snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
 }
 
-/** Add a new paper, returns the new document */
-async function addPaper(paperData) {
-  const docRef = await addDoc(collection(db, 'papers'), {
-    ...paperData,
-    createdAt: Date.now(),
-  });
-  return { id: docRef.id, ...paperData };
+/** Build a readable Firestore document ID from paper metadata */
+function makeReadableId(paperData) {
+  if (paperData.id && String(paperData.id).trim()) {
+    return String(paperData.id).trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+  }
+  const code = (paperData.code || paperData.subject || 'paper')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  const sess = (paperData.session || '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  const type = (paperData.examType || 'Term').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+  return [code, sess, type].filter(Boolean).join('_') || `paper_${Date.now()}`;
 }
 
-/** Update an existing paper by Firestore document ID */
+/** Add a new paper with a readable document ID, returns the new document */
+async function addPaper(paperData) {
+  const customId = makeReadableId(paperData);
+  const dataToSave = { ...paperData, createdAt: Date.now() };
+  delete dataToSave.id;
+  await setDoc(doc(db, 'papers', customId), dataToSave);
+  return { id: customId, ...paperData };
+}
+
+/** Update an existing paper by Firestore document ID (creates if missing) */
 async function updatePaper(paperId, paperData) {
   const docRef = doc(db, 'papers', paperId);
-  await updateDoc(docRef, { ...paperData, updatedAt: Date.now() });
+  const dataToSave = { ...paperData, updatedAt: Date.now() };
+  delete dataToSave.id;
+  await setDoc(docRef, dataToSave, { merge: true });
 }
 
 /** Delete a paper by Firestore document ID */
