@@ -139,8 +139,19 @@
           </div>
         </div>
 
-        <!-- Nav buttons -->
-        <nav class="header-nav" aria-label="Site navigation">
+        <!-- Nav buttons & Stats -->
+        <nav class="header-nav" aria-label="Site navigation" style="display:flex; align-items:center; gap:24px;">
+          <!-- Stats strip -->
+          <div class="header-stats" role="region" aria-label="Question bank statistics" style="margin-top:0;">
+            <div class="stat-item">
+              <div class="stat-value" id="statTotalPapers">0</div>
+              <div class="stat-label">Papers</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="statTotalSubjects">0</div>
+              <div class="stat-label">Subjects</div>
+            </div>
+          </div>
           <!-- Logout (shown when logged in) -->
           <button class="btn btn-ghost btn-sm" id="navLogoutBtn" style="display:none;" aria-label="Logout">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -151,18 +162,6 @@
             Logout
           </button>
         </nav>
-      </div>
-
-      <!-- Stats strip -->
-      <div class="header-stats" role="region" aria-label="Question bank statistics">
-        <div class="stat-item">
-          <div class="stat-value" id="statTotalPapers">0</div>
-          <div class="stat-label">Papers</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value" id="statTotalSubjects">0</div>
-          <div class="stat-label">Subjects</div>
-        </div>
       </div>
     </header>
 
